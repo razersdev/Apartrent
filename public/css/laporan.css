@@ -1,0 +1,360 @@
+
+/* ==========================================
+   LAPORAN ADMINISTRATOR - APARTRENT
+========================================== */
+
+.laporan-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+}
+
+/* HEADER */
+
+.laporan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.laporan-header-info h1 {
+    margin: 6px 0 8px;
+    font-size: 27px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.laporan-header-info p {
+    margin: 0;
+    color: #7b8495;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.laporan-eyebrow {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* SECTION */
+
+.laporan-section,
+.laporan-filter {
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.laporan-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.laporan-section-heading h2 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.laporan-section-heading p {
+    margin: 0;
+    color: #8791a1;
+    font-size: 13px;
+}
+
+.laporan-count {
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* FILTER */
+
+.laporan-filter {
+    background: #ffffff;
+}
+
+.laporan-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.laporan-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 190px;
+}
+
+.laporan-filter-field label {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.laporan-filter-field input {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.laporan-filter-field input:focus {
+    border-color: #647fc5;
+    box-shadow: 0 0 0 3px rgba(100, 127, 197, 0.1);
+}
+
+.laporan-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-laporan-filter,
+.btn-laporan-reset {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-laporan-filter {
+    background: #334f91;
+    color: #ffffff;
+}
+
+.btn-laporan-filter:hover {
+    background: #263e78;
+}
+
+.btn-laporan-reset {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-laporan-reset:hover {
+    background: #e2e8f0;
+}
+
+/* STATISTICS */
+
+.laporan-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.laporan-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 105px;
+    padding: 18px;
+    border: 1px solid #e8edf3;
+    border-radius: 11px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.laporan-stat-card:hover {
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+}
+
+.laporan-stat-label {
+    color: #7b8495;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.laporan-stat-card strong {
+    color: #172033;
+    font-size: 25px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.laporan-stat-card .laporan-stat-money {
+    font-size: 19px;
+}
+
+.laporan-stat-highlight {
+    background: #f5f8ff;
+    border-color: #dce6fb;
+}
+
+/* TABLE */
+
+.laporan-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+}
+
+.laporan-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+    background: #ffffff;
+}
+
+.laporan-table thead {
+    background: #f7f9fc;
+}
+
+.laporan-table th {
+    padding: 14px 15px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.laporan-table td {
+    padding: 14px 15px;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.6;
+    border-bottom: 1px solid #f0f2f5;
+    vertical-align: middle;
+}
+
+.laporan-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.laporan-table tbody tr:hover {
+    background: #fafbfe;
+}
+
+.laporan-table td:first-child {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.laporan-table td:nth-child(2) {
+    color: #334155;
+    font-weight: 600;
+}
+
+.laporan-empty {
+    padding: 35px 15px !important;
+    color: #94a3b8 !important;
+    text-align: center;
+}
+
+/* STATUS */
+
+.laporan-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .laporan-page {
+        gap: 20px;
+    }
+
+    .laporan-section,
+    .laporan-filter {
+        padding: 17px;
+    }
+
+    .laporan-header-info h1 {
+        font-size: 23px;
+    }
+
+    .laporan-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .laporan-filter-field {
+        width: 100%;
+    }
+
+    .laporan-filter-actions {
+        width: 100%;
+    }
+
+    .btn-laporan-filter,
+    .btn-laporan-reset {
+        flex: 1;
+    }
+
+    .laporan-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .laporan-stat-card {
+        min-height: 95px;
+        padding: 14px;
+    }
+
+    .laporan-stat-card strong {
+        font-size: 21px;
+    }
+
+    .laporan-stat-card .laporan-stat-money {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .laporan-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .laporan-section-heading {
+        align-items: flex-start;
+    }
+
+}

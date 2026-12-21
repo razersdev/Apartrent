@@ -1,0 +1,331 @@
+
+/* =================================
+   BILLING PAGE
+================================= */
+
+.billing-page {
+    padding: 30px;
+    color: #172033;
+}
+
+.billing-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.billing-heading h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.billing-heading p {
+    color: #718096;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =================================
+   SUMMARY CARDS
+================================= */
+
+.billing-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.billing-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.billing-card span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.billing-card h2 {
+    font-size: 27px;
+    margin: 12px 0 5px;
+    color: #172033;
+}
+
+.billing-card p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =================================
+   TABLE SECTION
+================================= */
+
+.billing-table-section {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.billing-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.billing-table-heading h2 {
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.billing-table-heading p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* =================================
+   FILTER
+================================= */
+
+.billing-filter select {
+    padding: 10px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+}
+
+/* =================================
+   BILLING TABLE
+================================= */
+
+.billing-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.billing-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+.billing-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid #e8edf5;
+    white-space: nowrap;
+}
+
+.billing-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 13px;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.billing-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =================================
+   STATUS
+================================= */
+
+.billing-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.billing-status.lunas {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.billing-status.belum-dibayar {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.billing-status.terlambat {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* =================================
+   ACTION
+================================= */
+
+.billing-action {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.billing-action:hover {
+    background: #1d4ed8;
+}
+
+.billing-completed {
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.billing-note {
+    margin-top: 18px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+    .billing-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .billing-page {
+        padding: 18px;
+    }
+
+    .billing-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .billing-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .billing-filter,
+    .billing-filter select {
+        width: 100%;
+    }
+
+    .billing-table-section {
+        padding: 16px;
+    }
+}
+
+/* TEST STYLE PEMBAYARAN */
+
+.billing-back {
+    background-color: #ffffff !important;
+    color: #1e3a6d !important;
+    border: 1px solid #1e3a6d !important;
+    padding: 10px 18px !important;
+    border-radius: 7px !important;
+    display: inline-flex !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+}
+
+.billing-submit {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 10px 18px !important;
+    border-radius: 7px !important;
+    display: inline-flex !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+/* =================================
+   PAYMENT FORM ACTION
+================================= */
+
+.form-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* Tombol Kembali */
+.form-actions .billing-back {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    background: #ffffff !important;
+    color: #1e3a6d !important;
+    border: 1px solid #1e3a6d !important;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: 0.2s ease;
+}
+
+.form-actions .billing-back:hover {
+    background: #f0f4fa !important;
+}
+
+/* Tombol Simpan Pembayaran */
+.form-actions .billing-submit {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.form-actions .billing-submit:hover {
+    background: #1d4ed8 !important;
+}
+
+.form-actions .billing-submit:active {
+    transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions .billing-back,
+    .form-actions .billing-submit {
+        flex: 1;
+    }
+}

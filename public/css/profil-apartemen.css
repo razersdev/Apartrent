@@ -1,0 +1,231 @@
+.apartment-profile-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.apartment-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #eff6ff, #fff 75%);
+}
+
+.apartment-profile-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 54px;
+    height: 54px;
+    border-radius: 15px;
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.apartment-profile-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.apartment-profile-eyebrow {
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+.apartment-profile-heading h2 {
+    margin: 4px 0 5px;
+    color: #172554;
+    font-size: 24px;
+}
+
+.apartment-profile-heading p,
+.apartment-profile-card-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.apartment-profile-alert {
+    padding: 13px 16px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.apartment-profile-alert.is-success {
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.apartment-profile-alert.is-error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.apartment-unit-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.apartment-unit-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+}
+
+.apartment-unit-stat span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.apartment-unit-stat strong {
+    color: #172554;
+    font-size: 27px;
+    line-height: 1;
+}
+
+.apartment-unit-stat.is-available strong { color: #15803d; }
+.apartment-unit-stat.is-occupied strong { color: #1d4ed8; }
+.apartment-unit-stat.is-maintenance strong { color: #b45309; }
+
+.apartment-profile-card,
+.apartment-profile-empty {
+    padding: 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .045);
+}
+
+.apartment-profile-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.apartment-profile-card-heading h3,
+.apartment-profile-empty h3 {
+    margin: 0 0 6px;
+    color: #172554;
+    font-size: 18px;
+}
+
+.apartment-single-badge {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.apartment-profile-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.apartment-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.apartment-profile-field.is-full { grid-column: 1 / -1; }
+
+.apartment-profile-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.apartment-profile-field input,
+.apartment-profile-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    color: #172554;
+    font: inherit;
+    font-size: 14px;
+}
+
+.apartment-profile-field input:focus,
+.apartment-profile-field textarea:focus {
+    border-color: #2563eb;
+    outline: 3px solid rgba(37, 99, 235, .12);
+}
+
+.apartment-profile-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.apartment-profile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.apartment-profile-actions a {
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.apartment-profile-actions a:hover { text-decoration: underline; }
+
+.apartment-profile-actions button {
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 9px;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.apartment-profile-actions button:hover { background: #1e40af; }
+
+.apartment-profile-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media (max-width: 760px) {
+    .apartment-unit-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .apartment-profile-heading,
+    .apartment-profile-card { padding: 19px; }
+}
+
+@media (max-width: 540px) {
+    .apartment-profile-form-grid { grid-template-columns: 1fr; }
+    .apartment-profile-field.is-full { grid-column: auto; }
+    .apartment-profile-actions { align-items: stretch; flex-direction: column-reverse; }
+    .apartment-profile-actions button { width: 100%; }
+}

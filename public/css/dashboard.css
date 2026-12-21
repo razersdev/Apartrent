@@ -1,0 +1,786 @@
+
+/* =========================================
+   APARTRENT DASHBOARD
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.dashboard-body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(600px 400px at 85% -5%, rgba(37, 99, 235, 0.14), transparent 60%),
+        radial-gradient(520px 360px at -5% 85%, rgba(29, 61, 120, 0.12), transparent 60%),
+        linear-gradient(135deg, #f8fafc 0%, #eef2f9 55%, #e8eef8 100%);
+    background-attachment: fixed;
+    color: #172554;
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background: #172554;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 25px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #60a5fa;
+}
+
+.brand-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+.brand-text h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.brand-text span {
+    display: block;
+    margin-top: 5px;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+/* PROFILE */
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 23px 8px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #172554;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.profile-info {
+    min-width: 0;
+}
+
+.profile-info strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.profile-info span {
+    display: block;
+    margin-top: 5px;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+/* NAVIGATION */
+
+.sidebar-navigation {
+    padding-top: 25px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* SIDEBAR STICKY: diam di layar, logout selalu terlihat di dasar viewport */
+.dashboard-layout > .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+}
+
+.menu-heading {
+    display: block;
+    padding: 0 10px 13px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all .2s ease;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,.12);
+    color: #ffffff;
+}
+
+.sidebar-link:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.55);
+}
+
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.sidebar-link.active {
+    background: #ffffff;
+    color: #172554;
+    font-weight: 700;
+}
+
+.menu-icon {
+    width: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-icon svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #e8eef9;
+    color: var(--primary, #1d3d78);
+}
+
+.card-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+.stat-icon svg,
+.my-contract-empty-icon svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+.menu-label {
+    white-space: nowrap;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    flex-shrink: 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.logout-link:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOPBAR */
+
+.dashboard-topbar {
+    min-height: 85px;
+    padding: 18px 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topbar-heading h1 {
+    margin: 0;
+    color: #172554;
+    font-size: 21px;
+}
+
+.topbar-heading p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.topbar-avatar {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+.topbar-user strong,
+.topbar-user span {
+    display: block;
+}
+
+.topbar-user strong {
+    font-size: 12px;
+}
+
+.topbar-user span {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* CONTENT */
+
+.dashboard-content {
+    flex: 1;
+    width: 100%;
+    padding: 30px 32px;
+}
+
+.dashboard-footer {
+    padding: 18px 32px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* =========================================
+   TENANT DASHBOARD CONTENT
+========================================= */
+
+.tenant-dashboard {
+    width: 100%;
+}
+
+.dashboard-header {
+    display: none;
+}
+
+.dashboard-welcome {
+    padding: 25px 28px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+}
+
+.dashboard-welcome h2 {
+    margin: 0 0 9px;
+    font-size: 23px;
+}
+
+.dashboard-welcome p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* STATISTICS */
+
+.dashboard-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(15,23,42,.03);
+}
+
+.stat-card h3 {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-card p {
+    margin: 14px 0 8px;
+    color: #172554;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.stat-card span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+/* GRID KARTU MANAJEMEN */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    border: 1px solid #dbe3f0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #172554;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(15,23,42,.06);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.dashboard-card > a {
+    margin-top: auto;
+    padding-top: 14px;
+    color: var(--primary, #1d3d78);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-card > a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: #93c5fd;
+    box-shadow: 0 8px 20px rgba(15,23,42,.07);
+}
+
+.dashboard-card h3 {
+    margin: 0 0 15px;
+    font-size: 15px;
+}
+
+.dashboard-card p {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dashboard-card strong {
+    color: #172554;
+}
+
+.dashboard-card hr {
+    margin: 15px 0;
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* PANEL BUTUH TINDAKAN - PENGELOLA */
+.manager-action-panel {
+    margin-bottom: 36px;
+}
+
+.manager-action-heading {
+    margin-bottom: 14px;
+}
+
+.manager-action-heading h3 {
+    font-size: 16px;
+}
+
+.manager-action-heading p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.manager-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.manager-action-card {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manager-action-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.manager-action-count {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #e8eef9;
+    color: var(--primary, #1d3d78);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.manager-action-count.is-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.manager-action-card h4 {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.manager-action-card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.manager-action-detail {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.manager-action-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary, #1d3d78);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.manager-action-card a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+    .manager-action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .manager-action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* OLD LOGOUT BUTTON */
+
+.dashboard-logout {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    .dashboard-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 18px 8px;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        padding: 0 0 20px;
+    }
+
+    .brand-text,
+    .sidebar-profile,
+    .menu-heading,
+    .menu-label {
+        display: none;
+    }
+
+    .sidebar-navigation {
+        padding-top: 20px;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .menu-icon {
+        font-size: 19px;
+    }
+
+    .dashboard-topbar {
+        padding: 15px;
+    }
+
+    .topbar-heading h1 {
+        font-size: 16px;
+    }
+
+    .topbar-user strong {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 18px 12px;
+    }
+
+    .dashboard-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card p {
+        font-size: 23px;
+    }
+
+    .dashboard-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-footer {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .dashboard-statistics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   TENANT EXPLORE UNIT
+========================================= */
+
+.tenant-explore-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.tenant-explore-page .hero-section {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tenant-explore-page .room-section {
+    padding-left: 2%;
+    padding-right: 2%;
+}
+
+.tenant-explore-page .room-container {
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    .tenant-explore-page .feature-section {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .tenant-explore-page .room-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .tenant-explore-page .hero-section {
+        min-height: 350px;
+        padding: 35px 20px;
+    }
+
+    .tenant-explore-page .feature-section {
+        grid-template-columns: 1fr !important;
+        margin-top: 0 !important;
+    }
+
+    .tenant-explore-page .room-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   TENANT EXPLORE UNIT
+========================================= */
+
+.tenant-explore-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.tenant-explore-page .hero-section {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tenant-explore-page .room-section {
+    padding-left: 2%;
+    padding-right: 2%;
+}
+
+.tenant-explore-page .room-container {
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+
+    .tenant-explore-page .feature-section {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .tenant-explore-page .room-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .tenant-explore-page .hero-section {
+        min-height: 350px;
+        padding: 35px 20px;
+    }
+
+    .tenant-explore-page .feature-section {
+        grid-template-columns: 1fr !important;
+        margin-top: 0 !important;
+    }
+
+    .tenant-explore-page .room-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* Layout sidebar Penyewa pada halaman publik setelah login */
+.tenant-content-layout {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - 70px);
+    background: #f5f7fb;
+}
+.tenant-content-layout .sidebar {
+    flex: 0 0 260px;
+    min-height: calc(100vh - 70px);
+}
+.tenant-main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 32px;
+}
+@media (max-width: 760px) {
+    .tenant-content-layout { display: block; }
+    .tenant-content-layout .sidebar { width: 100%; min-width: 0; min-height: auto; }
+    .tenant-main-content { padding: 18px 12px; }
+}

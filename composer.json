@@ -1,0 +1,9 @@
+{
+    "name": "razersdev/apartrent",
+    "description": "ApartRent - Apartment Rental Management System",
+    "type": "project",
+    "require": {
+        "midtrans/midtrans-php": "*",
+        "dompdf/dompdf": "^3.1"
+    }
+}

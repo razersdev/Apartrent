@@ -1,0 +1,179 @@
+.my-contract-page {
+    width: 100%;
+    color: #1f2937;
+}
+
+.my-contract-header {
+    margin-bottom: 28px;
+}
+
+.my-contract-header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.my-contract-header p,
+.my-contract-list-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* SUMMARY */
+
+.my-contract-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.my-contract-card {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.my-contract-card-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.my-contract-card h2 {
+    margin: 12px 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.my-contract-card p {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* CONTRACT LIST */
+
+.my-contract-list {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.my-contract-list-header {
+    margin-bottom: 22px;
+}
+
+.my-contract-list-header h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.my-contract-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.my-contract-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.my-contract-table th,
+.my-contract-table td {
+    padding: 15px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+.my-contract-table th {
+    color: #6b7280;
+    background: #f9fafb;
+    font-weight: 600;
+}
+
+.my-contract-table td {
+    color: #374151;
+}
+
+.my-contract-table tbody tr:hover {
+    background: #fafafa;
+}
+
+/* STATUS */
+
+.my-contract-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.my-contract-status.active {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.my-contract-status.completed {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.my-contract-status.cancelled {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.my-contract-status.draft {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+/* EMPTY STATE */
+
+.my-contract-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.my-contract-empty-icon {
+    margin-bottom: 15px;
+    color: #9ca3af;
+    font-size: 42px;
+}
+
+.my-contract-empty h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.my-contract-empty p {
+    max-width: 420px;
+    margin: 0 auto;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .my-contract-summary {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .my-contract-list {
+        padding: 16px;
+    }
+
+    .my-contract-header h1 {
+        font-size: 22px;
+    }
+}

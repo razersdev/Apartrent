@@ -1,0 +1,478 @@
+
+/* =========================================
+   APARTRENT - MANAJEMEN UNIT ADMINISTRATOR
+========================================= */
+
+.unit-admin-management {
+    width: 100%;
+    min-width: 0;
+    color: #172554;
+}
+
+/* PAGE HEADING */
+
+.unit-admin-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.unit-admin-heading h2 {
+    margin: 0 0 7px;
+    font-size: 21px;
+}
+
+.unit-admin-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.unit-admin-back-button {
+    padding: 10px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    color: #172554;
+    background: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.unit-admin-back-button:hover {
+    background: #f8fafc;
+}
+
+/* ALERT */
+
+.unit-admin-alert {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.unit-admin-alert-success {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.unit-admin-alert-error {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+/* STATISTICS */
+
+.unit-admin-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.unit-admin-stat-card {
+    padding: 21px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .03);
+}
+
+.unit-admin-stat-card span,
+.unit-admin-stat-card small {
+    display: block;
+}
+
+.unit-admin-stat-card span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.unit-admin-stat-card strong {
+    display: block;
+    margin: 12px 0 7px;
+    color: #172554;
+    font-size: 29px;
+}
+
+.unit-admin-stat-card small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* FORM PANEL */
+
+.unit-admin-form-panel,
+.unit-admin-table-panel {
+    margin-bottom: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .03);
+}
+
+.unit-admin-form-panel summary {
+    padding: 18px 21px;
+    color: #1d4ed8;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.unit-admin-form-panel[open] summary {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.unit-admin-form {
+    padding: 21px;
+}
+
+.unit-admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 20px;
+}
+
+.unit-admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.unit-admin-form-group label,
+.unit-admin-edit-panel label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.unit-admin-form-group input,
+.unit-admin-edit-panel input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #172554;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.unit-admin-form-group input:focus,
+.unit-admin-edit-panel input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+}
+
+/* BUTTONS */
+
+.unit-admin-primary-button,
+.unit-admin-edit-button,
+.unit-admin-status-button,
+.unit-admin-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 13px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.unit-admin-primary-button {
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.unit-admin-primary-button:hover {
+    background: #1e40af;
+}
+
+.unit-admin-edit-button {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.unit-admin-status-button {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.unit-admin-delete-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.unit-admin-delete-button:hover {
+    background: #fecaca;
+}
+
+/* TABLE PANEL */
+
+.unit-admin-table-panel {
+    overflow: visible;
+}
+
+.unit-admin-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 21px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.unit-admin-table-heading h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.unit-admin-table-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.unit-admin-search {
+    width: 250px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.unit-admin-search:focus {
+    border-color: #3b82f6;
+}
+
+/* TABLE */
+
+.unit-admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.unit-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.unit-admin-table th,
+.unit-admin-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 12px;
+}
+
+.unit-admin-table th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.unit-admin-table td {
+    color: #334155;
+}
+
+.unit-admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.unit-admin-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.unit-admin-empty {
+    padding: 30px !important;
+    color: #94a3b8 !important;
+    text-align: center !important;
+}
+
+/* UNIT STATUS */
+
+.unit-admin-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.unit-status-available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.unit-status-occupied {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.unit-status-maintenance {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* ACTIONS */
+
+.unit-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.unit-admin-actions form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* EDIT PANEL */
+
+.unit-admin-edit-details {
+    position: relative;
+}
+
+.unit-admin-edit-panel {
+    position: fixed;
+    z-index: 9999;
+
+    top: 50%;
+    left: 50%;
+    right: auto;
+
+    width: min(90vw, 360px);
+    max-height: calc(100vh - 40px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 20px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, .20);
+
+    transform: translate(-50%, -50%);
+
+    white-space: normal;
+}
+
+.unit-admin-edit-panel form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+}
+
+.unit-admin-edit-panel label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.unit-admin-edit-panel input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #172554;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.unit-admin-edit-panel input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
+}
+
+.unit-admin-edit-panel .unit-admin-primary-button {
+    margin-top: 7px;
+}
+
+.unit-admin-status-select {
+    max-width: 115px;
+    padding: 9px 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.unit-admin-status-select:focus {
+    border-color: #3b82f6;
+}
+
+.unit-admin-locked-label {
+    display: inline-block;
+    max-width: 150px;
+    color: #64748b;
+    font-size: 10px;
+    white-space: normal;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .unit-admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .unit-admin-table {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 600px) {
+    .unit-admin-heading,
+    .unit-admin-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .unit-admin-statistics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .unit-admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .unit-admin-search {
+        width: 100%;
+    }
+
+    .unit-admin-actions {
+        flex-wrap: wrap;
+    }
+}

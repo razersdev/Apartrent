@@ -230,15 +230,6 @@ ob_start();
                             Ganti Metode Pembayaran
                         </button>
 
-                        <button
-                            type="button"
-                            id="btnCekStatusMidtrans"
-                            class="button"
-                            style="margin-top: 10px;"
-                        >
-                            Cek Status Pembayaran
-                        </button>
-
                         <p
                             id="paymentMessage"
                             role="status"
@@ -251,6 +242,22 @@ ob_start();
                 </div>
 
             </div>
+
+            <?php if (!$statusLunas): ?>
+
+                <div class="my-billing-extra-actions">
+
+                    <button
+                        type="button"
+                        id="btnCekStatusMidtrans"
+                        class="button"
+                    >
+                        Cek Status Pembayaran
+                    </button>
+
+                </div>
+
+            <?php endif; ?>
 
             <p class="my-billing-note">
                 Status tagihan hanya berubah menjadi Lunas setelah

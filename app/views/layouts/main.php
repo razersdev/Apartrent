@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=105">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=101">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/penyewaan.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css?v=2">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan-saya.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=1">

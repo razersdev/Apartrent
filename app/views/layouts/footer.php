@@ -23,9 +23,22 @@
 
         <!-- Kontak -->
         <div class="footer-contact">
-            <h3>Informasi</h3>
-            <p>Sistem Manajemen Sewa Apartemen</p>
-            <p>Layanan informasi ApartRent</p>
+            <h3>Kontak Demo</h3>
+            <p class="footer-contact-note">
+                Informasi berikut hanya contoh untuk kebutuhan demo.
+            </p>
+            <div class="footer-contact-item">
+                <span class="footer-contact-label">Telepon / WhatsApp</span>
+                <span class="footer-contact-value">08xx-xxxx-xxxx</span>
+            </div>
+            <div class="footer-contact-item">
+                <span class="footer-contact-label">Email</span>
+                <span class="footer-contact-value">kontak-demo@apartrent.local</span>
+            </div>
+            <div class="footer-contact-item">
+                <span class="footer-contact-label">Lokasi</span>
+                <span class="footer-contact-value">ApartRent Residence (alamat demo)</span>
+            </div>
         </div>
 
     </div>

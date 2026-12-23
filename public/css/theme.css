@@ -396,6 +396,10 @@ html[data-theme="dark"] .unit-breadcrumb [aria-current="page"] {
     color: #e5edf8;
 }
 
+html[data-theme="dark"] .unit-divider {
+    display: none;
+}
+
 html[data-theme="dark"] .unit-lightbox {
     border-color: #46566d;
     background: #0b1220;

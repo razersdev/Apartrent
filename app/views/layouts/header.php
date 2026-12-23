@@ -5,6 +5,8 @@ require_once BASE_PATH . '/app/Core/Auth.php';
 $baseUrl = BASE_URL;
 $isLoggedIn = Auth::check();
 $user = $isLoggedIn ? Auth::user() : null;
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$currentPath = rtrim($currentPath, '/') ?: '/';
 ?>
 
 <header class="main-header">
@@ -18,15 +20,15 @@ $user = $isLoggedIn ? Auth::user() : null;
 
         <!-- Navigasi Publik -->
         <nav class="navbar">
-            <a href="<?= $baseUrl ?>/" class="nav-link active">
+            <a href="<?= $baseUrl ?>/" class="nav-link <?= $currentPath === rtrim($baseUrl, '/') . '/' || $currentPath === '/' ? 'active' : '' ?>">
                 Beranda
             </a>
 
-            <a href="<?= $baseUrl ?>/apartemen" class="nav-link">
+            <a href="<?= $baseUrl ?>/apartemen" class="nav-link <?= in_array($currentPath, [rtrim($baseUrl, '/') . '/apartemen', rtrim($baseUrl, '/') . '/unit'], true) ? 'active' : '' ?>">
                 Apartemen
             </a>
 
-            <a href="#tentang" class="nav-link">
+            <a href="<?= $baseUrl ?>/tentang" class="nav-link <?= $currentPath === rtrim($baseUrl, '/') . '/tentang' ? 'active' : '' ?>">
                 Tentang Kami
             </a>
 

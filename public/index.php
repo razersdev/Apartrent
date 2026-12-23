@@ -356,6 +356,7 @@ $routes = [
 
     // LANDING PAGE
     '/' => 'landing/index.php',
+    '/tentang' => 'pages/tentang.php',
 
     // AUTHENTICATION
     '/login' => 'auth/login.php',

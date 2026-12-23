@@ -1,0 +1,208 @@
+/* Shared ApartRent dark theme */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --primary: #8bb8ff;
+    --secondary: #182234;
+    --dark: #e5edf8;
+    --white: #111a29;
+    --gray: #a8b5c8;
+    --border: #344257;
+}
+
+html[data-theme="dark"] body {
+    background: #0d1522 !important;
+    background-attachment: initial;
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .main-header,
+html[data-theme="dark"] .dashboard-topbar,
+html[data-theme="dark"] .dashboard-content,
+html[data-theme="dark"] .dashboard-footer,
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .about-point,
+html[data-theme="dark"] .room-card,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .my-billing-list,
+html[data-theme="dark"] .my-billing-card,
+html[data-theme="dark"] .invoice-card,
+html[data-theme="dark"] .contract-card,
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .table-card {
+    border-color: #344257 !important;
+    background-color: #172233 !important;
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .main-header {
+    border-bottom-color: #344257;
+}
+
+html[data-theme="dark"] .main-footer {
+    background: #101a29;
+}
+
+html[data-theme="dark"] .dashboard-content [class*="card"],
+html[data-theme="dark"] .dashboard-content [class*="panel"],
+html[data-theme="dark"] .dashboard-content [class*="list"],
+html[data-theme="dark"] .dashboard-content [class*="table-wrapper"] {
+    border-color: #344257;
+    background-color: #172233;
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .about-section,
+html[data-theme="dark"] .room-section,
+html[data-theme="dark"] .why-section,
+html[data-theme="dark"] .steps-section,
+html[data-theme="dark"] .dashboard-body,
+html[data-theme="dark"] .dashboard-main {
+    background-color: #0d1522;
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] .room-content,
+html[data-theme="dark"] .about-point h2,
+html[data-theme="dark"] .about-container > h1,
+html[data-theme="dark"] .about-container > h2,
+html[data-theme="dark"] .dashboard-topbar h1 {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .dashboard-content h1,
+html[data-theme="dark"] .dashboard-content h2,
+html[data-theme="dark"] .dashboard-content h3,
+html[data-theme="dark"] .dashboard-content h4,
+html[data-theme="dark"] .dashboard-content label,
+html[data-theme="dark"] .auth-card h1,
+html[data-theme="dark"] .auth-card h2,
+html[data-theme="dark"] .auth-card label {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] .about-lead,
+html[data-theme="dark"] .room-content p,
+html[data-theme="dark"] .step-card p,
+html[data-theme="dark"] .why-lead,
+html[data-theme="dark"] .why-list p {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] .auth-card p,
+html[data-theme="dark"] .dashboard-content p {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .dashboard-content input,
+html[data-theme="dark"] .dashboard-content select,
+html[data-theme="dark"] .dashboard-content textarea {
+    border-color: #46566d !important;
+    background-color: #101a29 !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder,
+html[data-theme="dark"] .dashboard-content input::placeholder,
+html[data-theme="dark"] .dashboard-content textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+    border-color: #344257 !important;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--dark);
+    cursor: pointer;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+        transform .2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.theme-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle {
+    border-color: #46566d;
+    background: #172233;
+    color: #f4c95d;
+}
+
+html[data-theme="dark"] .theme-toggle .theme-icon-moon {
+    display: none;
+}
+
+html[data-theme="dark"] .theme-toggle .theme-icon-sun {
+    display: block;
+}
+
+.auth-theme-toggle {
+    position: fixed;
+    z-index: 10;
+    top: 18px;
+    right: 18px;
+}
+
+@media (max-width: 640px) {
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .auth-theme-toggle {
+        top: 12px;
+        right: 12px;
+    }
+
+    .topbar-user {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
+}

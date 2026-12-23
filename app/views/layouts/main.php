@@ -4,6 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        try {
+            if (localStorage.getItem('apartrent-theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch (error) {}
+    </script>
 
     <title><?= htmlspecialchars($pageTitle ?? 'ApartRent') ?></title>
 
@@ -17,8 +24,10 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan-saya.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=1">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pengajuan-berhasil.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=1">
     
     <script src="<?= BASE_URL ?>/js/app.js" defer></script>
+    <script src="<?= BASE_URL ?>/js/theme.js?v=1" defer></script>
 </head>
 
 <body>

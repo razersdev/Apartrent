@@ -177,6 +177,30 @@
     line-height: 1.65;
 }
 
+.my-billing-page .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 11px 18px;
+    border: 1px solid #d5e0f2;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1d3154;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.my-billing-page .button:hover {
+    transform: translateY(-1px);
+    border-color: #b9cbe8;
+    background: #f5f8fe;
+    box-shadow: 0 4px 10px rgba(40, 95, 206, .10);
+}
+
 .my-billing-page .button.button-primary {
     display: inline-flex;
     align-items: center;
@@ -213,5 +237,6 @@
     .my-billing-list { padding: 14px; border-radius: 12px; }
     .my-billing-table th { width: 39%; padding: 12px 10px; }
     .my-billing-table td { padding: 12px 11px; }
+    .my-billing-page .button,
     .my-billing-page .button.button-primary { width: 100%; box-sizing: border-box; }
 }

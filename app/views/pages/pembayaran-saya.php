@@ -1,7 +1,7 @@
 
 <?php
 
-$pageTitle = 'Pembayaran Tagihan - ApartRent';
+$pageTitle = 'Pembayaran Tagihan';
 
 $tagihan = $tagihan ?? [];
 
@@ -626,4 +626,4 @@ ob_start();
 
 $content = ob_get_clean();
 
-require BASE_PATH . '/app/views/layouts/main.php';
+require BASE_PATH . '/app/views/layouts/dashboard.php';

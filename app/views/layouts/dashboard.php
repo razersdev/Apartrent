@@ -78,6 +78,10 @@ $menus = match ($role) {
         <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan-saya.css?v=3">
     <?php endif; ?>
 
+    <?php if (($pageTitle ?? '') === 'Pembayaran Tagihan'): ?>
+        <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=2">
+    <?php endif; ?>
+
     <?php if (($pageTitle ?? '') === 'Invoice Tagihan'): ?>
         <link rel="stylesheet" href="<?= BASE_URL ?>/css/invoice-saya.css?v=1">
     <?php endif; ?>
@@ -230,6 +234,10 @@ $menus = match ($role) {
                         || (
                             $menu['label'] === 'Kontrak'
                             && str_contains($currentPath, '/pengelola/kontrak')
+                        )
+                        || (
+                            $menu['label'] === 'Tagihan Saya'
+                            && str_contains($currentPath, '/pembayaran-saya')
                         )
                     );
 

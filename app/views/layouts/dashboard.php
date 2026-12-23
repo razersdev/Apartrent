@@ -80,6 +80,9 @@ $menus = match ($role) {
         } catch (error) {}
     </script>
     <script src="<?= BASE_URL ?>/js/theme.js?v=1" defer></script>
+    <?php if (!empty($loadUnitCss)): ?>
+        <script src="<?= BASE_URL ?>/js/app.js?v=2" defer></script>
+    <?php endif; ?>
 
     <!-- CSS TAGIHAN SAYA PENYEWA -->
     <?php if (($pageTitle ?? '') === 'Tagihan Saya'): ?>
@@ -101,7 +104,7 @@ $menus = match ($role) {
 
     <!-- CSS DETAIL UNIT -->
     <?php if (!empty($loadUnitCss)): ?>
-        <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=101">
+        <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=102">
     <?php endif; ?>
 
     <!-- CSS ADMIN MANAJEMEN UNIT DAN PENYEWA -->

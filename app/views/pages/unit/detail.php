@@ -163,17 +163,22 @@ ob_start();
     <!-- BREADCRUMB -->
     <div class="unit-breadcrumb">
 
-        <a href="<?= htmlspecialchars($backUrl, ENT_QUOTES, 'UTF-8') ?>">
+        <a href="<?= htmlspecialchars(
+            $isTenantView ? $backUrl : BASE_URL . '/',
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>">
             <?= $isTenantView ? 'Jelajahi Unit' : 'Beranda' ?>
         </a>
 
         <span>/</span>
 
-        <span>Apartemen</span>
+        <?php if (!$isTenantView): ?>
+            <a href="<?= BASE_URL ?>/apartemen">Apartemen</a>
+            <span>/</span>
+        <?php endif; ?>
 
-        <span>/</span>
-
-        <span>
+        <span aria-current="page">
             <?= htmlspecialchars($data['category'], ENT_QUOTES, 'UTF-8') ?>
         </span>
 
@@ -191,6 +196,16 @@ ob_start();
                     src="<?= htmlspecialchars($images[0]['src'], ENT_QUOTES, 'UTF-8') ?>"
                     alt="<?= htmlspecialchars($images[0]['alt'], ENT_QUOTES, 'UTF-8') ?>"
                 >
+
+                <button
+                    type="button"
+                    class="unit-zoom-trigger"
+                    id="unit-zoom-trigger"
+                    aria-label="Perbesar foto: <?= htmlspecialchars($images[0]['alt'], ENT_QUOTES, 'UTF-8') ?>"
+                >
+                    <span aria-hidden="true">⌕</span>
+                    <span>Perbesar</span>
+                </button>
 
                 <button
                     type="button"
@@ -238,6 +253,41 @@ ob_start();
             </div>
 
         </div>
+
+        <dialog class="unit-lightbox" id="unit-lightbox" aria-label="Foto unit dalam ukuran besar">
+            <div class="unit-lightbox-content">
+                <button
+                    type="button"
+                    class="unit-lightbox-close"
+                    id="unit-lightbox-close"
+                    aria-label="Tutup foto"
+                >
+                    &times;
+                </button>
+
+                <button
+                    type="button"
+                    class="unit-lightbox-nav unit-lightbox-prev"
+                    id="unit-lightbox-prev"
+                    aria-label="Foto sebelumnya"
+                >
+                    &#8249;
+                </button>
+
+                <img id="unit-lightbox-photo" src="" alt="">
+
+                <button
+                    type="button"
+                    class="unit-lightbox-nav unit-lightbox-next"
+                    id="unit-lightbox-next"
+                    aria-label="Foto berikutnya"
+                >
+                    &#8250;
+                </button>
+
+                <p class="unit-lightbox-caption" id="unit-lightbox-caption"></p>
+            </div>
+        </dialog>
 
         <!-- INFORMASI KAMAR -->
         <div class="unit-information">

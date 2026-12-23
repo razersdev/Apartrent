@@ -86,19 +86,117 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const mainPhoto = document.getElementById('unit-main-photo');
     const thumbnails = document.querySelectorAll('.unit-thumbnail-item');
+    const galleryPrev = document.getElementById('unit-gallery-prev');
+    const galleryNext = document.getElementById('unit-gallery-next');
+    const zoomTrigger = document.getElementById('unit-zoom-trigger');
+    const lightbox = document.getElementById('unit-lightbox');
+    const lightboxPhoto = document.getElementById('unit-lightbox-photo');
+    const lightboxCaption = document.getElementById('unit-lightbox-caption');
+    const lightboxClose = document.getElementById('unit-lightbox-close');
+    const lightboxPrev = document.getElementById('unit-lightbox-prev');
+    const lightboxNext = document.getElementById('unit-lightbox-next');
 
     if (mainPhoto && thumbnails.length > 0) {
-        thumbnails.forEach(function (thumbnail) {
-            thumbnail.addEventListener('click', function () {
-                mainPhoto.src = this.dataset.image;
-                mainPhoto.alt = this.dataset.alt;
+        const thumbnailList = Array.from(thumbnails);
+        let activePhotoIndex = Math.max(
+            0,
+            thumbnailList.findIndex(function (thumbnail) {
+                return thumbnail.classList.contains('active');
+            })
+        );
 
-                thumbnails.forEach(function (item) {
-                    item.classList.remove('active');
-                });
+        function showPhoto(index) {
+            activePhotoIndex =
+                (index + thumbnailList.length) % thumbnailList.length;
 
-                this.classList.add('active');
+            const selectedThumbnail = thumbnailList[activePhotoIndex];
+            mainPhoto.src = selectedThumbnail.dataset.image;
+            mainPhoto.alt = selectedThumbnail.dataset.alt || '';
+            zoomTrigger?.setAttribute(
+                'aria-label',
+                'Perbesar foto: ' + mainPhoto.alt
+            );
+
+            thumbnailList.forEach(function (thumbnail, thumbnailIndex) {
+                thumbnail.classList.toggle(
+                    'active',
+                    thumbnailIndex === activePhotoIndex
+                );
             });
+
+            if (lightbox && lightbox.open) {
+                syncLightboxPhoto();
+            }
+        }
+
+        function syncLightboxPhoto() {
+            if (!lightboxPhoto || !lightboxCaption) {
+                return;
+            }
+
+            lightboxPhoto.src = mainPhoto.src;
+            lightboxPhoto.alt = mainPhoto.alt;
+            lightboxCaption.textContent = mainPhoto.alt;
+        }
+
+        thumbnailList.forEach(function (thumbnail, index) {
+            thumbnail.addEventListener('click', function () {
+                showPhoto(index);
+            });
+        });
+
+        galleryPrev?.addEventListener('click', function () {
+            showPhoto(activePhotoIndex - 1);
+        });
+
+        galleryNext?.addEventListener('click', function () {
+            showPhoto(activePhotoIndex + 1);
+        });
+
+        zoomTrigger?.addEventListener('click', function () {
+            if (!lightbox) {
+                return;
+            }
+
+            syncLightboxPhoto();
+
+            if (typeof lightbox.showModal === 'function') {
+                lightbox.showModal();
+            } else {
+                lightbox.setAttribute('open', '');
+            }
+        });
+
+        lightboxClose?.addEventListener('click', function () {
+            if (lightbox?.close) {
+                lightbox.close();
+            } else {
+                lightbox?.removeAttribute('open');
+            }
+
+            zoomTrigger?.focus();
+        });
+
+        lightboxPrev?.addEventListener('click', function () {
+            showPhoto(activePhotoIndex - 1);
+        });
+
+        lightboxNext?.addEventListener('click', function () {
+            showPhoto(activePhotoIndex + 1);
+        });
+
+        lightbox?.addEventListener('click', function (event) {
+            if (event.target === lightbox) {
+                lightbox.close?.();
+            }
+        });
+
+        lightbox?.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                showPhoto(activePhotoIndex - 1);
+            } else if (event.key === 'ArrowRight') {
+                showPhoto(activePhotoIndex + 1);
+            }
         });
     }
     const rentalForm = document.querySelector('.rental-form');

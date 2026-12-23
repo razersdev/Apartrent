@@ -388,6 +388,19 @@ html[data-theme="dark"] .unit-price-box {
     background: #172233;
 }
 
+html[data-theme="dark"] .unit-breadcrumb a {
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .unit-breadcrumb [aria-current="page"] {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .unit-lightbox {
+    border-color: #46566d;
+    background: #0b1220;
+}
+
 /* VIP badge: keep a clear warm accent in dark theme */
 html[data-theme="dark"] .badge-vip {
     border-color: #f4c95d;

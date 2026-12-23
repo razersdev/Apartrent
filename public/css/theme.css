@@ -126,6 +126,276 @@ html[data-theme="dark"] td {
     border-color: #344257 !important;
 }
 
+/* Tenant billing list and pending applications */
+html[data-theme="dark"] .my-billing-page,
+html[data-theme="dark"] .my-billing-table td,
+html[data-theme="dark"] .my-pending-card-title strong,
+html[data-theme="dark"] .my-pending-details strong {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .my-billing-status {
+    border-color: #46566d;
+    background: #202d40;
+    color: #d5dfeb;
+}
+
+html[data-theme="dark"] .my-billing-note {
+    color: #a8b5c8;
+}
+
+html[data-theme="dark"] .my-billing-table th {
+    background: #202d40;
+    color: #c4d0df;
+}
+
+html[data-theme="dark"] .my-billing-table tbody tr:hover {
+    background: #202d40;
+}
+
+html[data-theme="dark"] .my-billing-status.lunas,
+html[data-theme="dark"] .tenant-invoice-status.is-paid {
+    background: #123b2b;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .my-billing-status.belum-dibayar,
+html[data-theme="dark"] .my-pending-badge,
+html[data-theme="dark"] .my-pending-status,
+html[data-theme="dark"] .tenant-invoice-status.is-unpaid {
+    background: #493516;
+    color: #fcd68a;
+}
+
+html[data-theme="dark"] .my-billing-status.terlambat {
+    background: #4a2229;
+    color: #fda4af;
+}
+
+html[data-theme="dark"] .my-billing-invoice-link {
+    border-color: #5277ad;
+    background: #172233;
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .my-billing-invoice-link:hover {
+    background: #22334a;
+}
+
+html[data-theme="dark"] .my-pending-card {
+    border-color: #344257;
+    background: #111a29;
+}
+
+html[data-theme="dark"] .my-pending-card-title {
+    border-bottom-color: #344257;
+}
+
+html[data-theme="dark"] .my-pending-note {
+    border: 1px solid #304b70;
+    background: #172a42;
+    color: #c4d9f5;
+}
+
+/* Tenant invoice */
+html[data-theme="dark"] .tenant-invoice {
+    border-color: #344257;
+    background: #172233;
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .tenant-invoice-header {
+    border-bottom-color: #6b9ce7;
+}
+
+html[data-theme="dark"] .tenant-invoice-header p,
+html[data-theme="dark"] .tenant-invoice-address p,
+html[data-theme="dark"] .tenant-invoice-number > span:first-child,
+html[data-theme="dark"] .tenant-invoice-address span,
+html[data-theme="dark"] .tenant-invoice-parties span,
+html[data-theme="dark"] .tenant-invoice-footer {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] .tenant-invoice-parties strong,
+html[data-theme="dark"] .tenant-invoice-table tfoot th {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .tenant-invoice-address,
+html[data-theme="dark"] .tenant-invoice-parties,
+html[data-theme="dark"] .tenant-invoice-table th,
+html[data-theme="dark"] .tenant-invoice-table td,
+html[data-theme="dark"] .tenant-invoice-footer {
+    border-color: #344257;
+}
+
+html[data-theme="dark"] .tenant-invoice-table thead th {
+    background: #202d40;
+    color: #d5dfeb;
+}
+
+html[data-theme="dark"] .tenant-invoice-payment {
+    border-color: #285b45;
+    background: #132b23;
+}
+
+html[data-theme="dark"] .tenant-invoice-payment span {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] .tenant-invoice-notice {
+    background: #493516;
+    color: #fcd68a;
+}
+
+/* Tenant contracts */
+html[data-theme="dark"] .my-contract-page,
+html[data-theme="dark"] .my-contract-table td {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .my-contract-header p,
+html[data-theme="dark"] .my-contract-list-header p,
+html[data-theme="dark"] .my-contract-card-label,
+html[data-theme="dark"] .my-contract-card p,
+html[data-theme="dark"] .my-contract-empty p {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] .my-contract-table th {
+    background: #202d40;
+    color: #c4d0df;
+}
+
+html[data-theme="dark"] .my-contract-table tbody tr:hover {
+    background: #202d40;
+}
+
+html[data-theme="dark"] .my-contract-status.active {
+    background: #123b2b;
+    color: #86efac;
+}
+
+html[data-theme="dark"] .my-contract-status.completed {
+    background: #1d3555;
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .my-contract-status.cancelled {
+    background: #4a2229;
+    color: #fda4af;
+}
+
+html[data-theme="dark"] .my-contract-status.draft {
+    background: #493516;
+    color: #fcd68a;
+}
+
+/* Profile and apartment management pages */
+html[data-theme="dark"] .profil-page,
+html[data-theme="dark"] .apartment-profile-page,
+html[data-theme="dark"] .unit-admin-management {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .profil-heading h2,
+html[data-theme="dark"] .profil-card-heading h3,
+html[data-theme="dark"] .apartment-profile-heading h2,
+html[data-theme="dark"] .apartment-profile-card-heading h2,
+html[data-theme="dark"] .apartment-unit-stat strong,
+html[data-theme="dark"] .unit-admin-heading h2,
+html[data-theme="dark"] .unit-admin-stat-card h3 {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .profil-heading p,
+html[data-theme="dark"] .profil-card-heading p,
+html[data-theme="dark"] .profil-form-note,
+html[data-theme="dark"] .apartment-profile-heading p,
+html[data-theme="dark"] .apartment-profile-card-heading p,
+html[data-theme="dark"] .apartment-unit-stat span,
+html[data-theme="dark"] .unit-admin-heading p {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] .profil-form-group label {
+    color: #d5dfeb;
+}
+
+html[data-theme="dark"] .profil-form-group input[readonly] {
+    background: #202d40 !important;
+    color: #a8b5c8 !important;
+}
+
+html[data-theme="dark"] .profil-security-info {
+    border-color: #304b70;
+    background: #172a42;
+    color: #c4d9f5;
+}
+
+html[data-theme="dark"] .profil-password-toggle {
+    border-color: #46566d;
+    background: #202d40;
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .apartment-profile-heading {
+    border-color: #304b70;
+    background: linear-gradient(120deg, #172a42, #172233 75%);
+}
+
+html[data-theme="dark"] .apartment-profile-icon {
+    background: #203b5f;
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .apartment-profile-eyebrow {
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .apartment-unit-stat.is-available strong {
+    color: #86efac;
+}
+
+html[data-theme="dark"] .apartment-unit-stat.is-occupied strong {
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .apartment-unit-stat.is-maintenance strong {
+    color: #fcd68a;
+}
+
+/* Public unit detail */
+html[data-theme="dark"] .unit-detail-section,
+html[data-theme="dark"] .unit-information {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .unit-information h1,
+html[data-theme="dark"] .unit-information h2,
+html[data-theme="dark"] .unit-information h3,
+html[data-theme="dark"] .unit-information p,
+html[data-theme="dark"] .unit-information span,
+html[data-theme="dark"] .unit-information strong {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .unit-info-item,
+html[data-theme="dark"] .unit-facilities span,
+html[data-theme="dark"] .unit-price-box {
+    border-color: #344257;
+    background: #172233;
+}
+
+/* VIP badge: keep a clear warm accent in dark theme */
+html[data-theme="dark"] .badge-vip {
+    border-color: #f4c95d;
+    background: linear-gradient(135deg, #5a4317 0%, #3d2d10 100%);
+    color: #ffe6a3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+
 .theme-toggle {
     width: 40px;
     height: 40px;

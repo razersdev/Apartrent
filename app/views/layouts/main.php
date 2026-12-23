@@ -16,7 +16,7 @@
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=104">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=106">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=107">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=101">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/penyewaan.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css?v=2">
@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan-saya.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=1">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pengajuan-berhasil.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=1">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=2">
     
     <script src="<?= BASE_URL ?>/js/app.js" defer></script>
     <script src="<?= BASE_URL ?>/js/theme.js?v=1" defer></script>

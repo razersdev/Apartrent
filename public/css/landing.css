@@ -139,8 +139,11 @@
 }
 
 .badge-vip {
-    background: #facc15;
-    color: var(--dark);
+    border: 1px solid #b77908;
+    background: linear-gradient(135deg, #ffe08a 0%, #f6bf4a 100%);
+    color: #392500;
+    box-shadow: 0 3px 10px rgba(75, 48, 0, .22);
+    letter-spacing: .04em;
 }
 
 .room-content {

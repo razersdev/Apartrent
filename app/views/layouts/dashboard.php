@@ -72,7 +72,6 @@ $menus = match ($role) {
     <!-- CSS UTAMA -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/dashboard.css?v=108">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=1">
     <script>
         try {
             if (localStorage.getItem('apartrent-theme') === 'dark') {
@@ -121,7 +120,7 @@ $menus = match ($role) {
 
     <!-- CSS LANDING PAGE PENYEWA -->
     <?php if (!empty($loadLandingCss)): ?>
-        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=106">
+        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=107">
     <?php endif; ?>
 
     <!-- CSS FORM PENYEWAAN -->
@@ -177,6 +176,9 @@ $menus = match ($role) {
     <?php if (($pageTitle ?? '') === 'Laporan Pengelola'): ?>
         <link rel="stylesheet" href="<?= BASE_URL ?>/css/laporan-pengelola.css?v=2">
     <?php endif; ?>
+
+    <!-- Tema harus dimuat terakhir agar override halaman spesifik -->
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=2">
 
 </head>
 

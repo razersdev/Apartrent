@@ -15,8 +15,8 @@
     <title><?= htmlspecialchars($pageTitle ?? 'ApartRent') ?></title>
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=103">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=105">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=104">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=106">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=101">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/penyewaan.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css?v=2">

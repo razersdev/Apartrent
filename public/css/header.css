@@ -123,3 +123,79 @@
     background: var(--primary);
     color: var(--white);
 }
+
+@media (max-width: 900px) {
+    .header-container {
+        min-height: auto;
+        flex-wrap: wrap;
+        gap: 0 12px;
+        padding-top: 9px;
+    }
+
+    .header-container > .logo,
+    .header-container > .header-actions {
+        min-height: 48px;
+    }
+
+    .header-container > .header-actions {
+        margin-left: auto;
+    }
+
+    .header-container > .navbar {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px 0 8px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        min-height: 38px;
+        padding: 0 3px;
+        font-size: 12px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        width: 94%;
+        gap: 0 8px;
+    }
+
+    .logo {
+        gap: 6px;
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .logo-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .btn-login,
+    .btn-register {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .header-container > .navbar {
+        gap: 0;
+    }
+
+    .nav-link {
+        min-height: 36px;
+        font-size: 11px;
+    }
+}

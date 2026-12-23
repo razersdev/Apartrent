@@ -121,7 +121,7 @@ $menus = match ($role) {
 
     <!-- CSS LANDING PAGE PENYEWA -->
     <?php if (!empty($loadLandingCss)): ?>
-        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=103">
+        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=106">
     <?php endif; ?>
 
     <!-- CSS FORM PENYEWAAN -->
@@ -191,7 +191,7 @@ $menus = match ($role) {
 
                 <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17"/><path d="M14 10h4a1 1 0 0 1 1 1v10"/><path d="M3 21h18"/><path d="M7.5 7.5h2M10.5 7.5h2M7.5 11h2M10.5 11h2M7.5 14.5h2M15.5 14h2"/><path d="M9.5 21v-3h2v3"/></svg></div>
 
-                <div>
+                <div class="brand-text">
                     <h2>ApartRent</h2>
                     <span>Apartment Management</span>
                 </div>
@@ -294,7 +294,7 @@ $menus = match ($role) {
             <!-- TOPBAR -->
             <header class="dashboard-topbar">
 
-                <div>
+                <div class="topbar-heading">
 
                     <h1>
                         <?= htmlspecialchars($pageTitle ?? 'Dashboard') ?>

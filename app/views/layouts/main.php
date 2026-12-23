@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=1">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pengajuan-berhasil.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=2">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=1">
     
     <script src="<?= BASE_URL ?>/js/app.js" defer></script>
     <script src="<?= BASE_URL ?>/js/theme.js?v=1" defer></script>

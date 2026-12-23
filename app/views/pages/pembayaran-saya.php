@@ -213,15 +213,10 @@ ob_start();
 
                     <?php else: ?>
 
-                        <span class="my-billing-status">
-                            Midtrans Sandbox
-                        </span>
-
                         <button
                             type="button"
                             id="btnBayarMidtrans"
                             class="button button-primary"
-                            style="margin-top: 15px;"
                         >
                             Bayar Sekarang
                         </button>

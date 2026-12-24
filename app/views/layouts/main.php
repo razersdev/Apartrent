@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <script>
         try {
             if (localStorage.getItem('apartrent-theme') === 'dark') {
@@ -14,21 +16,34 @@
 
     <title><?= htmlspecialchars($pageTitle ?? 'ApartRent') ?></title>
 
+    <!-- CSS UTAMA -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=104">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=107">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=106">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=109">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=102">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/penyewaan.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css?v=2">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan-saya.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=1">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pengajuan-berhasil.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=3">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=1">
-    
-    <script src="<?= BASE_URL ?>/js/app.js?v=2" defer></script>
-    <script src="<?= BASE_URL ?>/js/theme.js?v=1" defer></script>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=4">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
+
+    <!-- FOOTER CSS: DIMUAT PALING AKHIR -->
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css?v=9">
+
+    <!-- GSAP + SCROLLTRIGGER -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <!-- LENIS SMOOTH SCROLL -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/bundled/lenis.min.js" defer></script>
+
+    <!-- JAVASCRIPT APARTRENT -->
+    <script src="<?= BASE_URL ?>/js/app.js?v=4" defer></script>
+    <script src="<?= BASE_URL ?>/js/theme.js?v=2" defer></script>
+    <script src="<?= BASE_URL ?>/js/scroll-effects.js?v=1" defer></script>
+
 </head>
 
 <body>
@@ -51,6 +66,7 @@
     ?>
 
         <div class="app-toast-container" aria-live="polite">
+
             <?php if ($toastSuccess): ?>
                 <div class="app-toast app-toast-success" role="status">
                     <?= htmlspecialchars($toastSuccess, ENT_QUOTES, 'UTF-8') ?>
@@ -62,16 +78,23 @@
                     <?= htmlspecialchars($toastError, ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>
+
         </div>
 
         <script>
             document.querySelectorAll('.app-toast').forEach(function (toast) {
+
                 function hideToast() {
                     toast.classList.add('is-hiding');
-                    setTimeout(function () { toast.remove(); }, 320);
+
+                    setTimeout(function () {
+                        toast.remove();
+                    }, 320);
                 }
+
                 toast.addEventListener('click', hideToast);
                 setTimeout(hideToast, 4000);
+
             });
         </script>
 

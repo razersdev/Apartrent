@@ -405,6 +405,86 @@ html[data-theme="dark"] .unit-lightbox {
     background: #0b1220;
 }
 
+/* Header, mobile menu, and footer (upload layout) */
+html[data-theme="dark"] .menu-toggle {
+    border-color: #46566d;
+    background: #172233;
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .mobile-navigation {
+    border-bottom-color: #344257;
+    background: #111a29;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, .45);
+}
+
+html[data-theme="dark"] .mobile-navigation .header-actions {
+    border-top-color: #344257;
+}
+
+html[data-theme="dark"] .btn-login {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+html[data-theme="dark"] .btn-login:hover {
+    background: #172a42;
+}
+
+html[data-theme="dark"] .btn-register {
+    background: var(--primary);
+    color: #0d1522;
+}
+
+html[data-theme="dark"] .btn-register:hover {
+    background: #a8c9ff;
+}
+
+html[data-theme="dark"] .footer-contact,
+html[data-theme="dark"] .footer-contact p,
+html[data-theme="dark"] .footer-contact a,
+html[data-theme="dark"] .footer-contact span,
+html[data-theme="dark"] .footer-contact strong,
+html[data-theme="dark"] .footer-contact small {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .footer-contact p {
+    color: #dce6f2 !important;
+    line-height: 1.8 !important;
+}
+
+html[data-theme="dark"] .footer-contact a {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+html[data-theme="dark"] .footer-contact a:hover {
+    color: #93c5fd !important;
+    text-decoration: underline;
+}
+
+html[data-theme="dark"] .footer-contact h3 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .footer-contact ::selection {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .main-footer .footer-contact-label {
+    color: #a9bfdc !important;
+    -webkit-text-fill-color: #a9bfdc;
+}
+
+html[data-theme="dark"] .main-footer .footer-contact-value {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc;
+}
+
 /* VIP badge: keep a clear warm accent in dark theme */
 html[data-theme="dark"] .badge-vip {
     border-color: #f4c95d;

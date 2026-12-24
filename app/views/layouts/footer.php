@@ -1,53 +1,69 @@
 
 <footer class="main-footer" id="kontak">
 
-    <div class="container footer-container">
+    <div class="footer-container">
 
-        <!-- Brand -->
-        <div class="footer-brand">
+        <!-- KOLOM 1: BRAND -->
+        <section class="footer-brand">
             <h2>ApartRent</h2>
             <p>
-                Solusi praktis untuk menemukan dan
-                mengelola hunian apartemen.
+                Solusi praktis untuk menemukan dan mengelola
+                hunian apartemen.
             </p>
-        </div>
+        </section>
 
-        <!-- Navigasi -->
-        <div class="footer-links">
+        <!-- KOLOM 2: NAVIGASI -->
+        <nav class="footer-links">
             <h3>Navigasi</h3>
+
             <a href="<?= BASE_URL ?>/">Beranda</a>
             <a href="<?= BASE_URL ?>/apartemen">Apartemen</a>
-            <a href="<?= BASE_URL ?>/masuk">Masuk</a>
-            <a href="<?= BASE_URL ?>/daftar">Daftar</a>
-        </div>
+            <a href="<?= BASE_URL ?>/login">Masuk</a>
+            <a href="<?= BASE_URL ?>/register">Daftar</a>
+        </nav>
 
-        <!-- Kontak -->
-        <div class="footer-contact">
+        <!-- KOLOM 3: KONTAK -->
+        <section class="footer-contact">
             <h3>Kontak Demo</h3>
+
             <p class="footer-contact-note">
                 Informasi berikut hanya contoh untuk kebutuhan demo.
             </p>
+
             <div class="footer-contact-item">
-                <span class="footer-contact-label">Telepon / WhatsApp</span>
-                <span class="footer-contact-value">08xx-xxxx-xxxx</span>
+                <span class="footer-contact-label">
+                    Telepon / WhatsApp
+                </span>
+                <span class="footer-contact-value">
+                    08xx-xxxx-xxxx
+                </span>
             </div>
+
             <div class="footer-contact-item">
-                <span class="footer-contact-label">Email</span>
-                <span class="footer-contact-value">kontak-demo@apartrent.local</span>
+                <span class="footer-contact-label">
+                    Email
+                </span>
+                <span class="footer-contact-value">
+                    kontak-demo@apartrent.local
+                </span>
             </div>
+
             <div class="footer-contact-item">
-                <span class="footer-contact-label">Lokasi</span>
-                <span class="footer-contact-value">ApartRent Residence (alamat demo)</span>
+                <span class="footer-contact-label">
+                    Lokasi
+                </span>
+                <span class="footer-contact-value">
+                    ApartRent Residence (alamat demo)
+                </span>
             </div>
-        </div>
+        </section>
 
     </div>
 
-    <!-- Copyright -->
+    <!-- COPYRIGHT -->
     <div class="footer-bottom">
         <p>
-            &copy; <?= date('Y') ?> ApartRent.
-            All Rights Reserved.
+            &copy; <?= date('Y') ?> ApartRent. All Rights Reserved.
         </p>
     </div>
 

@@ -63,7 +63,9 @@ foreach ($envLines as $line) {
         $_ENV[$key] = $value;
         $_SERVER[$key] = $value;
 
-        putenv("$key=$value");
+        // putenv() dinonaktifkan pada sebagian hosting.
+        // Konfigurasi tetap tersedia melalui $_ENV dan $_SERVER.
+
     }
 }
 

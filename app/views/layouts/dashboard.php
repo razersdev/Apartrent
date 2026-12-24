@@ -79,9 +79,9 @@ $menus = match ($role) {
             }
         } catch (error) {}
     </script>
-    <script src="<?= BASE_URL ?>/js/theme.js?v=1" defer></script>
+    <script src="<?= BASE_URL ?>/js/theme.js?v=2" defer></script>
     <?php if (!empty($loadUnitCss)): ?>
-        <script src="<?= BASE_URL ?>/js/app.js?v=2" defer></script>
+        <script src="<?= BASE_URL ?>/js/app.js?v=4" defer></script>
     <?php endif; ?>
 
     <!-- CSS TAGIHAN SAYA PENYEWA -->
@@ -123,7 +123,7 @@ $menus = match ($role) {
 
     <!-- CSS LANDING PAGE PENYEWA -->
     <?php if (!empty($loadLandingCss)): ?>
-        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=107">
+        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=109">
     <?php endif; ?>
 
     <!-- CSS FORM PENYEWAAN -->
@@ -181,8 +181,8 @@ $menus = match ($role) {
     <?php endif; ?>
 
     <!-- Tema harus dimuat terakhir agar override halaman spesifik -->
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=3">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=1">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=4">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
 
 </head>
 

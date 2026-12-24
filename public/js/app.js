@@ -1,51 +1,117 @@
-﻿
+
 document.addEventListener('DOMContentLoaded', function () {
 
     // =====================================
-    // 1. NOTIFICATION SYSTEM
+    // 1. MOBILE NAVIGATION - HAMBURGER
+    // =====================================
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileNavigation = document.getElementById('mobile-navigation');
+
+    if (menuToggle && mobileNavigation) {
+
+        menuToggle.addEventListener('click', function () {
+            const isOpen =
+                menuToggle.getAttribute('aria-expanded') === 'true';
+
+            menuToggle.setAttribute('aria-expanded', String(!isOpen));
+
+            menuToggle.setAttribute(
+                'aria-label',
+                isOpen ? 'Buka menu navigasi' : 'Tutup menu navigasi'
+            );
+
+            mobileNavigation.classList.toggle('is-open', !isOpen);
+        });
+
+        // Tutup menu setelah link dipilih
+        mobileNavigation.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+                mobileNavigation.classList.remove('is-open');
+            });
+        });
+
+        // Tutup menu jika klik di luar navigasi
+        document.addEventListener('click', function (event) {
+            if (
+                !mobileNavigation.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+                mobileNavigation.classList.remove('is-open');
+            }
+        });
+
+        // Tutup menu dengan tombol Escape
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+                mobileNavigation.classList.remove('is-open');
+            }
+        });
+    }
+
+
+    // =====================================
+    // 2. NOTIFICATION SYSTEM
     // =====================================
 
     function showNotification(message, type = 'error') {
 
-        // Hapus notifikasi sebelumnya
-        const oldNotification = document.querySelector('.custom-notification');
+        const oldNotification = document.querySelector(
+            '.custom-notification'
+        );
 
         if (oldNotification) {
             oldNotification.remove();
         }
 
-        // Membuat elemen notifikasi
         const notification = document.createElement('div');
 
-        notification.className = `custom-notification notification-${type}`;
+        notification.className =
+            `custom-notification notification-${type}`;
 
-        const icon = type === 'success' ? 'âœ“' : '!';
+        const icon = type === 'success' ? '✓' : '!';
 
         notification.innerHTML = `
             <div class="notification-icon">${icon}</div>
 
             <div class="notification-content">
                 <strong>
-                    ${type === 'success' ? 'Berhasil!' : 'Terjadi Kesalahan'}
+                    ${type === 'success'
+                        ? 'Berhasil!'
+                        : 'Terjadi Kesalahan'}
                 </strong>
 
-                <p>${message}</p>
+                <p></p>
             </div>
 
-            <button type="button" class="notification-close">
+            <button
+                type="button"
+                class="notification-close"
+                aria-label="Tutup notifikasi"
+            >
                 &times;
             </button>
         `;
 
+        // Masukkan pesan sebagai teks agar HTML tidak dieksekusi
+        notification.querySelector(
+            '.notification-content p'
+        ).textContent = message;
+
         document.body.appendChild(notification);
 
-        // Tombol tutup
-        notification.querySelector('.notification-close')
-            .addEventListener('click', function () {
-                notification.remove();
-            });
+        notification.querySelector(
+            '.notification-close'
+        ).addEventListener('click', function () {
+            notification.remove();
+        });
 
-        // Hilang otomatis setelah 5 detik
         setTimeout(function () {
             if (notification.parentElement) {
                 notification.remove();
@@ -55,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     // =====================================
-    // 2. FORMAT OTOMATIS NOMINAL DEPOSIT
+    // 3. FORMAT OTOMATIS NOMINAL DEPOSIT
     // =====================================
 
     const depositInput = document.getElementById('deposit');
@@ -64,20 +130,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         depositInput.addEventListener('input', function () {
 
-            // Hapus semua karakter selain angka
             let angka = this.value.replace(/\D/g, '');
 
-            // Format dengan titik pemisah ribuan
-            this.value = angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            this.value = angka.replace(
+                /\B(?=(\d{3})+(?!\d))/g,
+                '.'
+            );
 
         });
-
     }
-
-
-    // =====================================
-    // 3. RENTAL FORM VALIDATION
-    // =====================================
 
 
     // =====================================
@@ -86,18 +147,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const mainPhoto = document.getElementById('unit-main-photo');
     const thumbnails = document.querySelectorAll('.unit-thumbnail-item');
+
     const galleryPrev = document.getElementById('unit-gallery-prev');
     const galleryNext = document.getElementById('unit-gallery-next');
+
     const zoomTrigger = document.getElementById('unit-zoom-trigger');
     const lightbox = document.getElementById('unit-lightbox');
+
     const lightboxPhoto = document.getElementById('unit-lightbox-photo');
     const lightboxCaption = document.getElementById('unit-lightbox-caption');
+
     const lightboxClose = document.getElementById('unit-lightbox-close');
     const lightboxPrev = document.getElementById('unit-lightbox-prev');
     const lightboxNext = document.getElementById('unit-lightbox-next');
 
     if (mainPhoto && thumbnails.length > 0) {
+
         const thumbnailList = Array.from(thumbnails);
+
         let activePhotoIndex = Math.max(
             0,
             thumbnailList.findIndex(function (thumbnail) {
@@ -106,22 +173,28 @@ document.addEventListener('DOMContentLoaded', function () {
         );
 
         function showPhoto(index) {
+
             activePhotoIndex =
                 (index + thumbnailList.length) % thumbnailList.length;
 
-            const selectedThumbnail = thumbnailList[activePhotoIndex];
+            const selectedThumbnail =
+                thumbnailList[activePhotoIndex];
+
             mainPhoto.src = selectedThumbnail.dataset.image;
             mainPhoto.alt = selectedThumbnail.dataset.alt || '';
+
             zoomTrigger?.setAttribute(
                 'aria-label',
                 'Perbesar foto: ' + mainPhoto.alt
             );
 
             thumbnailList.forEach(function (thumbnail, thumbnailIndex) {
+
                 thumbnail.classList.toggle(
                     'active',
                     thumbnailIndex === activePhotoIndex
                 );
+
             });
 
             if (lightbox && lightbox.open) {
@@ -130,30 +203,39 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         function syncLightboxPhoto() {
+
             if (!lightboxPhoto || !lightboxCaption) {
                 return;
             }
 
             lightboxPhoto.src = mainPhoto.src;
             lightboxPhoto.alt = mainPhoto.alt;
+
             lightboxCaption.textContent = mainPhoto.alt;
         }
 
+        // Klik thumbnail
         thumbnailList.forEach(function (thumbnail, index) {
+
             thumbnail.addEventListener('click', function () {
                 showPhoto(index);
             });
+
         });
 
+        // Tombol foto sebelumnya
         galleryPrev?.addEventListener('click', function () {
             showPhoto(activePhotoIndex - 1);
         });
 
+        // Tombol foto berikutnya
         galleryNext?.addEventListener('click', function () {
             showPhoto(activePhotoIndex + 1);
         });
 
+        // Buka lightbox
         zoomTrigger?.addEventListener('click', function () {
+
             if (!lightbox) {
                 return;
             }
@@ -167,7 +249,9 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        // Tutup lightbox
         lightboxClose?.addEventListener('click', function () {
+
             if (lightbox?.close) {
                 lightbox.close();
             } else {
@@ -177,6 +261,7 @@ document.addEventListener('DOMContentLoaded', function () {
             zoomTrigger?.focus();
         });
 
+        // Navigasi foto dalam lightbox
         lightboxPrev?.addEventListener('click', function () {
             showPhoto(activePhotoIndex - 1);
         });
@@ -185,36 +270,49 @@ document.addEventListener('DOMContentLoaded', function () {
             showPhoto(activePhotoIndex + 1);
         });
 
+        // Klik area luar foto untuk menutup
         lightbox?.addEventListener('click', function (event) {
+
             if (event.target === lightbox) {
                 lightbox.close?.();
             }
+
         });
 
+        // Navigasi keyboard
         lightbox?.addEventListener('keydown', function (event) {
+
             if (event.key === 'ArrowLeft') {
                 showPhoto(activePhotoIndex - 1);
-            } else if (event.key === 'ArrowRight') {
+            }
+
+            if (event.key === 'ArrowRight') {
                 showPhoto(activePhotoIndex + 1);
             }
+
         });
     }
+
+
+    // =====================================
+    // 5. RENTAL FORM VALIDATION
+    // =====================================
+
     const rentalForm = document.querySelector('.rental-form');
 
-    if (!rentalForm) return;
+    if (!rentalForm) {
+        return;
+    }
 
-    // Menggunakan validasi custom
     rentalForm.noValidate = true;
 
     rentalForm.addEventListener('submit', function (event) {
 
-        // =====================================
-        // MENGAMBIL DATA FORM
-        // =====================================
-
+        // Ambil data form
         const nama = document.getElementById('nama').value.trim();
         const ktp = document.getElementById('ktp').value.trim();
         const email = document.getElementById('email').value.trim();
+
         const telepon = document.getElementById('telepon').value.trim();
         const alamat = document.getElementById('alamat').value.trim();
 
@@ -224,7 +322,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const mulai = document.getElementById('tanggal_mulai').value;
         const selesai = document.getElementById('tanggal_selesai').value;
 
-        // Menghapus titik sebelum validasi
         const deposit = document.getElementById('deposit').value
             .replace(/\./g, '')
             .trim();
@@ -233,11 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let pesan = '';
 
-
-        // =====================================
-        // 4. VALIDASI KOLOM WAJIB
-        // =====================================
-
+        // Validasi kolom wajib
         if (
             !nama ||
             !ktp ||
@@ -255,55 +348,37 @@ document.addEventListener('DOMContentLoaded', function () {
 
         }
 
-
-        // =====================================
-        // 5. VALIDASI KTP
-        // =====================================
-
+        // Validasi KTP
         else if (!/^[0-9]{16}$/.test(ktp)) {
 
             pesan = 'Nomor KTP harus terdiri dari 16 digit angka.';
 
         }
 
-
-        // =====================================
-        // 6. VALIDASI EMAIL
-        // =====================================
-
+        // Validasi email
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 
             pesan = 'Format email tidak valid.';
 
         }
 
-
-        // =====================================
-        // 7. VALIDASI TELEPON
-        // =====================================
-
+        // Validasi telepon
         else if (!/^[0-9]{10,15}$/.test(telepon)) {
 
-            pesan = 'Nomor telepon harus terdiri dari 10 sampai 15 digit.';
+            pesan =
+                'Nomor telepon harus terdiri dari 10 sampai 15 digit.';
 
         }
 
-
-        // =====================================
-        // 8. VALIDASI TANGGAL
-        // =====================================
-
+        // Validasi tanggal
         else if (selesai <= mulai) {
 
-            pesan = 'Tanggal selesai harus setelah tanggal mulai.';
+            pesan =
+                'Tanggal selesai harus setelah tanggal mulai.';
 
         }
 
-
-        // =====================================
-        // 9. VALIDASI DEPOSIT
-        // =====================================
-
+        // Validasi deposit
         else if (!/^[0-9]+$/.test(deposit)) {
 
             pesan = 'Format deposit tidak valid.';
@@ -322,11 +397,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         }
 
-
-        // =====================================
-        // 10. MENAMPILKAN NOTIFIKASI ERROR
-        // =====================================
-
+        // Tampilkan notifikasi jika ada kesalahan
         if (pesan !== '') {
 
             event.preventDefault();
@@ -334,12 +405,10 @@ document.addEventListener('DOMContentLoaded', function () {
             showNotification(pesan, 'error');
 
             return;
-
         }
 
-        // Jika semua valid, form diteruskan ke PHP
+        // Jika valid, form diteruskan ke PHP
 
     });
 
 });
-

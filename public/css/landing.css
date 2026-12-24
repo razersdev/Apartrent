@@ -1,4 +1,4 @@
-﻿
+
 /* =================================
    APARTRENT - LANDING PAGE
 ================================= */
@@ -608,14 +608,41 @@
     }
 }
 
+/* =========================================================
+   GSAP scroll effects: progressive enhancement only
+   ========================================================= */
+.hero-content .hero-label,
+.hero-content h1,
+.hero-content > p,
+.hero-content .btn-hero,
+.room-card,
+.why-image,
+.why-content,
+.step-card {
+    will-change: transform, opacity;
+}
 
+.room-card {
+    transform-origin: center bottom;
+    transition: box-shadow .28s ease, border-color .28s ease;
+}
 
+.room-card:focus-within {
+    outline: 2px solid var(--accent, #8db5ff);
+    outline-offset: 4px;
+}
 
-
-
-
-
-
-
-
-
+@media (prefers-reduced-motion: reduce) {
+    .hero-content .hero-label,
+    .hero-content h1,
+    .hero-content > p,
+    .hero-content .btn-hero,
+    .room-card,
+    .why-image,
+    .why-content,
+    .step-card {
+        will-change: auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}

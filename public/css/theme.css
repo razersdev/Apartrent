@@ -390,23 +390,6 @@ html[data-theme="dark"] .unit-information p.unit-description {
     color: #b6c3d5;
 }
 
-html[data-theme="dark"] .unit-information h3 {
-    margin-top: 22px;
-    margin-bottom: 13px;
-}
-
-html[data-theme="dark"] .unit-info-list {
-    gap: 9px;
-}
-
-html[data-theme="dark"] .unit-info-item {
-    align-items: center;
-    padding: 10px 12px;
-    border: 1px solid #344257;
-    border-radius: 8px;
-    background: #172233;
-}
-
 html[data-theme="dark"] .unit-info-item span {
     color: #a8b5c8;
 }
@@ -442,10 +425,6 @@ html[data-theme="dark"] .unit-breadcrumb a {
 
 html[data-theme="dark"] .unit-breadcrumb [aria-current="page"] {
     color: #e5edf8;
-}
-
-html[data-theme="dark"] .unit-divider {
-    display: none;
 }
 
 html[data-theme="dark"] .unit-lightbox {

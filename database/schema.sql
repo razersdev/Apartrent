@@ -176,10 +176,18 @@ CREATE TABLE IF NOT EXISTS pembayaran (
     id_pembayaran INT AUTO_INCREMENT PRIMARY KEY,
     id_tagihan INT NOT NULL,
     id_pengguna INT NOT NULL,
-    tgl_bayar DATE NOT NULL,
+    tgl_bayar DATE NULL,
     jumlah_bayar DECIMAL(12,2) NOT NULL,
     metode ENUM('Tunai', 'Transfer') NOT NULL,
     no_referensi VARCHAR(100) NOT NULL,
+    order_id VARCHAR(100) NULL,
+    snap_token VARCHAR(255) NULL,
+    transaction_status VARCHAR(30) NULL,
+    payment_type VARCHAR(50) NULL,
+    expiry_time DATETIME NULL,
+
+    CONSTRAINT uq_pembayaran_order_id
+        UNIQUE (order_id),
 
     CONSTRAINT chk_pembayaran_jumlah
         CHECK (jumlah_bayar >= 0),

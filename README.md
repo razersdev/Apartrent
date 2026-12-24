@@ -106,6 +106,8 @@ Hosting harus mendukung PHP 8.2+, MySQL, Apache, dan `.htaccess`.
 
 3. Buat database hosting.
 4. Import `database/schema.sql`.
+   Jika database sudah berjalan dari versi lama, import juga
+   `database/migrations/2026_12_24_add_midtrans_columns_to_pembayaran.sql`.
 5. Buat `.env` di server berdasarkan `.env.example`.
 6. Arahkan document root domain ke folder `public/`.
 7. Aktifkan HTTPS.

@@ -10,7 +10,7 @@
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/auth.css?v=101">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=4">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=5">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
     <script>
         try {

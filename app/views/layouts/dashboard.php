@@ -181,7 +181,7 @@ $menus = match ($role) {
     <?php endif; ?>
 
     <!-- Tema harus dimuat terakhir agar override halaman spesifik -->
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=4">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=5">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
 
 </head>

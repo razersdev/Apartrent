@@ -381,11 +381,59 @@ html[data-theme="dark"] .unit-information strong {
     color: #e5edf8;
 }
 
-html[data-theme="dark"] .unit-info-item,
-html[data-theme="dark"] .unit-facilities span,
+html[data-theme="dark"] .unit-category {
+    background: #203b5f;
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .unit-information p.unit-description {
+    color: #b6c3d5;
+}
+
+html[data-theme="dark"] .unit-information h3 {
+    margin-top: 22px;
+    margin-bottom: 13px;
+}
+
+html[data-theme="dark"] .unit-info-list {
+    gap: 9px;
+}
+
+html[data-theme="dark"] .unit-info-item {
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid #344257;
+    border-radius: 8px;
+    background: #172233;
+}
+
+html[data-theme="dark"] .unit-info-item span {
+    color: #a8b5c8;
+}
+
+html[data-theme="dark"] .unit-info-item strong {
+    color: #e5edf8;
+}
+
+html[data-theme="dark"] .unit-facilities span {
+    border-color: #344257;
+    background: #172233;
+    color: #e5edf8;
+}
+
 html[data-theme="dark"] .unit-price-box {
     border-color: #344257;
     background: #172233;
+}
+
+html[data-theme="dark"] .unit-price-box h2 {
+    color: #a8c9ff;
+}
+
+html[data-theme="dark"] .unit-notif-penuh {
+    border-left-color: #f87171;
+    background: #3a1d24;
+    color: #fecaca;
 }
 
 html[data-theme="dark"] .unit-breadcrumb a {

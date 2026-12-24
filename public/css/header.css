@@ -154,7 +154,7 @@
     display: contents;
 }
 
-.header-container > .theme-toggle {
+.header-actions .theme-toggle {
     flex: 0 0 40px;
 }
 

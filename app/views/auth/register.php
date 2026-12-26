@@ -34,6 +34,8 @@ ob_start();
             action="<?= BASE_URL ?>/register"
             method="POST"
         >
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Session::csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+
 
             <div class="form-group">
                 <label for="nama">Nama Lengkap</label>

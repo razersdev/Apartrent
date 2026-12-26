@@ -1,109 +1,100 @@
-
 <?php
 
-$pageTitle = 'Detail Kamar - ApartRent';
+$pageTitle = 'Pilihan Kamar Apartemen - ApartRent';
+
+$unitRepository = new UnitRepository($db);
+
+$statusReguler = $unitRepository->countByType('reguler');
+$statusVip = $unitRepository->countByType('vip');
+
+$regulerTersedia = (int) ($statusReguler['Tersedia'] ?? 0);
+$vipTersedia = (int) ($statusVip['Tersedia'] ?? 0);
+
+$regulerPenuh = array_sum($statusReguler) > 0 && $regulerTersedia === 0;
+$vipPenuh = array_sum($statusVip) > 0 && $vipTersedia === 0;
+
+$hargaReguler = $unitRepository->getMinPriceByType('reguler') ?? null;
+$hargaVip = $unitRepository->getMinPriceByType('vip') ?? null;
 
 ob_start();
 
 ?>
 
-<section class="unit-detail-section">
+<section class="room-section" id="tipe-kamar">
 
-    <div class="unit-breadcrumb">
-        <a href="<?= BASE_URL ?>/">Beranda</a>
-        <span>/</span>
-        <a href="<?= BASE_URL ?>/apartemen">Apartemen</a>
-        <span>/</span>
-        <span>Detail Kamar</span>
+    <div class="section-heading">
+        <span class="section-subtitle">PILIHAN HUNIAN</span>
+        <h1>Pilih Tipe Kamar</h1>
+        <p>Temukan kamar yang sesuai dengan kebutuhan dan kenyamanan tinggal Anda.</p>
     </div>
 
-    <div class="unit-detail-container">
+    <div class="room-container">
 
-        <!-- GALERI FOTO -->
-        <div class="unit-gallery">
-
-            <div class="unit-main-image">
-                <img
-                    src="<?= BASE_URL ?>/images/kamar reguler.png"
-                    alt="Interior kamar apartemen"
-                >
+        <article class="room-card">
+            <div class="room-image room-image-regular">
+                <span class="room-badge badge-regular">Reguler</span>
             </div>
 
-            <div class="unit-thumbnail">
-                <div class="unit-thumbnail-item">
-                    <img src="<?= BASE_URL ?>/images/kamar reguler.png" alt="Foto kamar 1">
-                </div>
+            <div class="room-content">
+                <h2>Kamar Reguler</h2>
+                <p>Fasilitas standar dengan harga terjangkau.</p>
 
-                <div class="unit-thumbnail-item">
-                    <img src="<?= BASE_URL ?>/images/vip.jpeg" alt="Foto kamar 2">
-                </div>
+                <?php if ($regulerPenuh): ?>
+                    <p class="room-status room-status-full" role="status">
+                        Unit penuh — tidak dapat dipesan saat ini.
+                    </p>
+                <?php else: ?>
+                    <p class="room-status room-status-available" role="status">
+                        Tersedia: <?= $regulerTersedia ?> unit
+                    </p>
+                <?php endif; ?>
 
-                <div class="unit-thumbnail-item">
-                    <img src="<?= BASE_URL ?>/images/kamar reguler.png" alt="Foto kamar 3">
-                </div>
-            </div>
+                <div class="room-bottom">
+                    <div class="room-price">
+                        <span>Mulai dari</span>
+                        <strong><?= $hargaReguler === null ? '-' : 'Rp' . number_format($hargaReguler, 0, ',', '.') ?> / bulan</strong>
+                    </div>
 
-        </div>
-
-        <!-- INFORMASI KAMAR -->
-        <div class="unit-information">
-
-            <span class="unit-category">TIPE REGULER</span>
-
-            <h1>Kamar Apartemen Reguler</h1>
-
-            <p class="unit-description">
-                Nikmati kenyamanan tinggal dengan desain ruangan
-                modern dan fasilitas yang mendukung aktivitas harian Anda.
-            </p>
-
-            <div class="unit-divider"></div>
-
-            <h3>Informasi Kamar</h3>
-
-            <div class="unit-info-list">
-                <div class="unit-info-item">
-                    <span>Tipe Kamar</span>
-                    <strong>Reguler</strong>
-                </div>
-
-                <div class="unit-info-item">
-                    <span>Status</span>
-                    <strong>Tersedia</strong>
-                </div>
-
-                <div class="unit-info-item">
-                    <span>Durasi Sewa</span>
-                    <strong>Bulanan</strong>
+                    <a href="<?= BASE_URL ?>/unit/reguler" class="btn-detail">
+                        Lihat Detail &rarr;
+                    </a>
                 </div>
             </div>
+        </article>
 
-            <div class="unit-divider"></div>
-
-            <h3>Fasilitas Kamar</h3>
-
-            <div class="unit-facilities">
-                <span>Tempat Tidur</span>
-                <span>Lemari Pakaian</span>
-                <span>Wi-Fi</span>
-                <span>Kamar Mandi</span>
+        <article class="room-card">
+            <div class="room-image room-image-vip">
+                <span class="room-badge badge-vip">VIP</span>
             </div>
 
-            <div class="unit-price-box">
-                <div>
-                    <span>Harga Sewa</span>
-                    <h2>Rp - / bulan</h2>
+            <div class="room-content">
+                <h2>Kamar VIP</h2>
+                <p>Fasilitas lebih lengkap dengan kenyamanan premium.</p>
+
+                <?php if ($vipPenuh): ?>
+                    <p class="room-status room-status-full" role="status">
+                        Unit penuh — tidak dapat dipesan saat ini.
+                    </p>
+                <?php else: ?>
+                    <p class="room-status room-status-available" role="status">
+                        Tersedia: <?= $vipTersedia ?> unit
+                    </p>
+                <?php endif; ?>
+
+                <div class="room-bottom">
+                    <div class="room-price">
+                        <span>Mulai dari</span>
+                        <strong><?= $hargaVip === null ? '-' : 'Rp' . number_format($hargaVip, 0, ',', '.') ?> / bulan</strong>
+                    </div>
+
+                    <a href="<?= BASE_URL ?>/unit/vip" class="btn-detail">
+                        Lihat Detail &rarr;
+                    </a>
                 </div>
-
-                <a href="<?= BASE_URL ?>/penyewaan" class="btn-rent">
-                    Sewa Sekarang
-                </a>
             </div>
-
-        </div>
+        </article>
 
     </div>
-
 </section>
 
 <?php
@@ -113,4 +104,3 @@ $content = ob_get_clean();
 require BASE_PATH . '/app/views/layouts/main.php';
 
 ?>
-

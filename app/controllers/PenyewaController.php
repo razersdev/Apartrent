@@ -149,7 +149,9 @@ class PenyewaController
                 ? $unitRepository->findById((int) $unitId)
                 : false;
 
-            if (!$profilPenyewa) {
+            if (!Session::verifyCsrf($_POST['csrf_token'] ?? null)) {
+                $error = 'Sesi formulir sudah berakhir. Silakan kirim ulang.';
+            } elseif (!$profilPenyewa) {
                 $error = 'Profil penyewa belum ditemukan. Silakan hubungi pengelola.';
             } elseif ($ktp === '' || $telepon === '' || $alamat === '') {
                 $error = 'Data identitas penyewa belum lengkap. Silakan lengkapi profil Anda.';
@@ -185,48 +187,57 @@ class PenyewaController
                 $kontrakRepository = new KontrakRepository($db);
                 $kontrakService = new KontrakService($kontrakRepository);
 
-                $idKontrak = $kontrakService->createContract([
-                    'id_penyewa' => (int) $profilPenyewa['id_penyewa'],
-                    'id_unit' => (int) $unitTerpilih['id_unit'],
-                    'id_pengguna' => (int) $user['id_pengguna'],
-                    'tgl_mulai' => $tanggalMulai,
-                    'tgl_selesai' => $tanggalSelesai,
-                    'harga_sewa' => (float) $unitTerpilih['harga_sewa'],
-                    'deposit' => (float) $deposit,
-                ]);
-
-                $kontrakTersimpan = $kontrakService->getContractById($idKontrak);
-                if (!$kontrakTersimpan) {
-                    throw new RuntimeException('Pengajuan berhasil disimpan tetapi datanya gagal dibaca kembali.');
+                try {
+                    $idKontrak = $kontrakService->createContract([
+                        'id_penyewa' => (int) $profilPenyewa['id_penyewa'],
+                        'id_unit' => (int) $unitTerpilih['id_unit'],
+                        'id_pengguna' => (int) $user['id_pengguna'],
+                        'tgl_mulai' => $tanggalMulai,
+                        'tgl_selesai' => $tanggalSelesai,
+                        'harga_sewa' => (float) $unitTerpilih['harga_sewa'],
+                        'deposit' => (float) $deposit,
+                    ]);
+                } catch (PDOException $e) {
+                    throw $e;
+                } catch (RuntimeException $e) {
+                    $error = $e->getMessage();
+                    $idKontrak = 0;
                 }
 
-                // Pertahankan data session agar halaman konfirmasi yang sudah ada tetap berfungsi.
-                $_SESSION['pengajuan_sementara'] = [
-                    'nomor' => $kontrakTersimpan['no_kontrak'],
-                    'id_kontrak' => $idKontrak,
-                    'id_pengguna' => (int) $user['id_pengguna'],
-                    'id_penyewa' => (int) $profilPenyewa['id_penyewa'],
-                    'nama' => $nama,
-                    'ktp' => $ktp,
-                    'email' => $email,
-                    'telepon' => $telepon,
-                    'alamat' => $alamat,
-                    'id_unit' => (int) $unitTerpilih['id_unit'],
-                    'unit' => $unitTerpilih['no_unit'],
-                    'tipe' => $unitTerpilih['tipe'],
-                    'tanggal_mulai' => $tanggalMulai,
-                    'tanggal_selesai' => $tanggalSelesai,
-                    'deposit' => $deposit,
-                    'tanggal_pengajuan' => date('d-m-Y'),
-                    'status' => 'Menunggu Persetujuan'
-                ];
+                if ($idKontrak > 0) {
+                    $kontrakTersimpan = $kontrakService->getContractById($idKontrak);
+                    if (!$kontrakTersimpan) {
+                        throw new RuntimeException('Pengajuan berhasil disimpan tetapi datanya gagal dibaca kembali.');
+                    }
 
-                $successUrl = $isTenantView
-                    ? BASE_URL . '/penyewa/pengajuan-berhasil'
-                    : BASE_URL . '/pengajuan-berhasil';
+                    // Pertahankan data session agar halaman konfirmasi yang sudah ada tetap berfungsi.
+                    $_SESSION['pengajuan_sementara'] = [
+                        'nomor' => $kontrakTersimpan['no_kontrak'],
+                        'id_kontrak' => $idKontrak,
+                        'id_pengguna' => (int) $user['id_pengguna'],
+                        'id_penyewa' => (int) $profilPenyewa['id_penyewa'],
+                        'nama' => $nama,
+                        'ktp' => $ktp,
+                        'email' => $email,
+                        'telepon' => $telepon,
+                        'alamat' => $alamat,
+                        'id_unit' => (int) $unitTerpilih['id_unit'],
+                        'unit' => $unitTerpilih['no_unit'],
+                        'tipe' => $unitTerpilih['tipe'],
+                        'tanggal_mulai' => $tanggalMulai,
+                        'tanggal_selesai' => $tanggalSelesai,
+                        'deposit' => $deposit,
+                        'tanggal_pengajuan' => date('d-m-Y'),
+                        'status' => 'Menunggu Persetujuan'
+                    ];
 
-                header('Location: ' . $successUrl, true, 303);
-                exit;
+                    $successUrl = $isTenantView
+                        ? BASE_URL . '/penyewa/pengajuan-berhasil'
+                        : BASE_URL . '/pengajuan-berhasil';
+
+                    header('Location: ' . $successUrl, true, 303);
+                    exit;
+                }
             }
         }
 

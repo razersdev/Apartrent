@@ -1,4 +1,3 @@
-
 .auth-container {
     min-height: 100vh;
     display: flex;
@@ -6,6 +5,22 @@
     justify-content: center;
     padding: 24px;
     background: transparent;
+}
+
+body > .auth-theme-toggle {
+    position: fixed !important;
+    top: 24px !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1000;
+}
+
+@media (max-width: 600px) {
+    body > .auth-theme-toggle {
+        top: 16px !important;
+        right: 16px !important;
+    }
 }
 
 .auth-card {
@@ -153,3 +168,33 @@
         padding: 28px 22px;
     }
 }
+
+/* Warna halaman masuk, daftar, dan lupa password = warna web */
+.auth-card .auth-button { background: #1D3D78 !important; color: #FFFFFF !important; }
+.auth-card .auth-button:hover { filter: brightness(1.12); }
+.auth-card .auth-brand h1, .auth-card .auth-footer .auth-switch a, .auth-card form .auth-switch a { color: #1D3D78 !important; }
+
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body { background: #0F172A !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card .auth-button { background: #60A5FA !important; color: #0F172A !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card :is(.auth-brand h1, .auth-switch a, .alert a) { color: #60A5FA !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card .alert.alert-success { background: #14532D !important; color: #BBF7D0 !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card .alert.alert-error { background: #7F1D1D !important; color: #FECACA !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body :is(main, .auth-page, .auth-container) { background: #0F172A !important; }
+
+/* Ikon mata password */
+.password-wrap { position: relative; }
+.password-wrap input { width: 100%; box-sizing: border-box; padding-right: 52px !important; }
+.password-wrap input::-ms-reveal, .password-wrap input::-ms-clear { display: none; } /* cegah ikon ganda di Edge */
+.auth-card .password-wrap .password-eye { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent !important; color: #64748B !important; cursor: pointer; }
+html[data-theme="dark"] .auth-card .password-wrap .password-eye { color: #CBD5E1 !important; }
+
+/* Ikon mata tidak bergeser dan tanpa kotak saat disorot */
+.auth-card .password-wrap .password-eye,
+.auth-card .password-wrap .password-eye:is(:hover, :focus, :active) {
+    top: 0; bottom: 0; margin: auto 0;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    filter: none !important;
+}
+.auth-card .password-wrap .password-eye:focus-visible { outline: 2px solid #60A5FA; }

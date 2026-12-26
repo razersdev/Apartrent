@@ -43,7 +43,7 @@ $currentPath = rtrim($currentPath, '/') ?: '/';
                 Tentang Kami
             </a>
 
-            <a href="#kontak" class="nav-link">
+            <a href="<?= $baseUrl ?>/#kontak" class="nav-link">
                 Kontak
             </a>
         </nav>

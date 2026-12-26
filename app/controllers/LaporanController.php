@@ -1,4 +1,3 @@
-
 <?php
 
 use Dompdf\Dompdf;
@@ -44,6 +43,16 @@ class LaporanController
         $options = new Options();
         $options->set('isRemoteEnabled', false);
         $options->set('defaultFont', 'DejaVu Sans');
+
+        // Folder sementara milik aplikasi: di sebagian hosting, /tmp tidak bisa diakses
+        $folderTmp = BASE_PATH . '/storage/dompdf';
+
+        if (!is_dir($folderTmp) && !mkdir($folderTmp, 0750, true) && !is_dir($folderTmp)) {
+            throw new RuntimeException('Folder storage/dompdf tidak bisa dibuat.');
+        }
+
+        $options->set('tempDir', $folderTmp);
+        $options->set('fontCache', $folderTmp);
 
         $dompdf = new Dompdf($options);
 

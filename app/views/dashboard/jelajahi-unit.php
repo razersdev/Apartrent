@@ -24,8 +24,8 @@ $vipPenuh = array_sum($statusVip) > 0 && $vipTersedia === 0;
 
 $semuaPenuh = $regulerPenuh && $vipPenuh;
 
-$hargaReguler = $unitRepository->getMinPriceByType('reguler') ?? 3000000;
-$hargaVip = $unitRepository->getMinPriceByType('vip') ?? 5000000;
+$hargaReguler = $unitRepository->getMinPriceByType('reguler') ?? null;
+$hargaVip = $unitRepository->getMinPriceByType('vip') ?? null;
 
 ob_start();
 
@@ -160,7 +160,7 @@ ob_start();
 
                         <div class="room-price">
                             <span>Mulai dari</span>
-                            <strong>Rp<?= number_format($hargaReguler, 0, ',', '.') ?> / bulan</strong>
+                            <strong><?= $hargaReguler === null ? '-' : 'Rp' . number_format($hargaReguler, 0, ',', '.') ?> / bulan</strong>
                         </div>
 
                         <?php if ($regulerPenuh): ?>
@@ -223,7 +223,7 @@ ob_start();
 
                         <div class="room-price">
                             <span>Mulai dari</span>
-                            <strong>Rp<?= number_format($hargaVip, 0, ',', '.') ?> / bulan</strong>
+                            <strong><?= $hargaVip === null ? '-' : 'Rp' . number_format($hargaVip, 0, ',', '.') ?> / bulan</strong>
                         </div>
 
                         <?php if ($vipPenuh): ?>

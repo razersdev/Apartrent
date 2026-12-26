@@ -1,5 +1,5 @@
 
-<footer class="main-footer" id="kontak">
+<footer class="main-footer">
 
     <div class="footer-container">
 
@@ -23,7 +23,7 @@
         </nav>
 
         <!-- KOLOM 3: KONTAK -->
-        <section class="footer-contact">
+        <section class="footer-contact" id="kontak">
             <h3>Kontak Demo</h3>
 
             <p class="footer-contact-note">

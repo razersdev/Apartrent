@@ -110,6 +110,19 @@ class KontrakRepository extends BaseRepository
                 );
             }
 
+            // Tolak pengajuan ganda (aman karena baris unit sudah dikunci)
+            $stmt = $this->db->prepare(
+                "SELECT COUNT(*) FROM kontrak
+                 WHERE id_unit = :id_unit AND status = 'Draf'"
+            );
+            $stmt->execute(['id_unit' => $data['id_unit']]);
+
+            if ((int) $stmt->fetchColumn() > 0) {
+                throw new RuntimeException(
+                    'Unit ini sudah memiliki pengajuan yang menunggu persetujuan.'
+                );
+            }
+
             // Pastikan penyewa tersedia
             $sql = "SELECT id_penyewa
                     FROM penyewa

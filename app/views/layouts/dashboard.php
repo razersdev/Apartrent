@@ -1,4 +1,3 @@
-
 <?php
 
 require_once BASE_PATH . '/app/Core/Auth.php';
@@ -79,7 +78,7 @@ $menus = match ($role) {
             }
         } catch (error) {}
     </script>
-    <script src="<?= BASE_URL ?>/js/theme.js?v=2" defer></script>
+    <script src="<?= BASE_URL ?>/js/theme.js?v=3" defer></script>
     <?php if (!empty($loadUnitCss)): ?>
         <script src="<?= BASE_URL ?>/js/app.js?v=4" defer></script>
     <?php endif; ?>
@@ -123,7 +122,7 @@ $menus = match ($role) {
 
     <!-- CSS LANDING PAGE PENYEWA -->
     <?php if (!empty($loadLandingCss)): ?>
-        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=109">
+        <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=110">
     <?php endif; ?>
 
     <!-- CSS FORM PENYEWAAN -->
@@ -181,7 +180,8 @@ $menus = match ($role) {
     <?php endif; ?>
 
     <!-- Tema harus dimuat terakhir agar override halaman spesifik -->
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=6">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=15">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/dashboard-hidup.css?v=4">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
 
 </head>
@@ -261,6 +261,7 @@ $menus = match ($role) {
                     <a
                         href="<?= htmlspecialchars($menu['url']) ?>"
                         class="sidebar-link <?= $isActive ? 'active' : '' ?>"
+                        title="<?= htmlspecialchars($menu['label']) ?>"
                     >
 
                         <span class="menu-icon">
@@ -283,6 +284,7 @@ $menus = match ($role) {
                 <a
                     href="<?= BASE_URL ?>/logout"
                     class="sidebar-link logout-link"
+                    title="Logout"
                 >
 
                     <span class="menu-icon"><?= appIcon('logout') ?></span>

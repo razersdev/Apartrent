@@ -61,7 +61,7 @@ $unitData = [
 
         'description' => 'Nikmati kenyamanan tinggal dengan desain ruangan modern dan fasilitas yang mendukung aktivitas harian Anda.',
 
-        'price' => 'Rp3.000.000',
+        'price' => '-',
 
         'facilities' => [
             'Tempat Tidur',
@@ -87,7 +87,7 @@ $unitData = [
 
         'description' => 'Nikmati pengalaman tinggal lebih nyaman dengan interior premium dan fasilitas yang menunjang kebutuhan Anda.',
 
-        'price' => 'Rp5.000.000',
+        'price' => '-',
 
         'facilities' => [
             'King Bed',

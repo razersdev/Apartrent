@@ -28,6 +28,19 @@ class Session
         session_regenerate_id(true);
     }
 
+    public static function csrfToken(): string
+    {
+        if (!is_string(self::get('csrf_token')) || self::get('csrf_token') === '') {
+            self::set('csrf_token', bin2hex(random_bytes(32)));
+        }
+        return self::get('csrf_token');
+    }
+
+    public static function verifyCsrf(mixed $token): bool
+    {
+        return is_string($token) && hash_equals(self::csrfToken(), $token);
+    }
+
     public static function destroy(): void
     {
         self::start();

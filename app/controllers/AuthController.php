@@ -4,6 +4,16 @@ class AuthController
 {
     public function handleAuthentication(string $requestUri): void
     {
+        $isAuthPost = in_array($requestUri, ['/login', '/masuk', '/daftar', '/register'], true)
+            && $_SERVER['REQUEST_METHOD'] === 'POST';
+
+        if ($isAuthPost && !Session::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            Session::set('flash_error', 'Sesi formulir sudah berakhir. Silakan coba lagi.');
+            $tujuan = in_array($requestUri, ['/login', '/masuk'], true) ? '/masuk' : '/daftar';
+            header('Location: ' . BASE_URL . $tujuan);
+            exit;
+        }
+
         if (
             in_array($requestUri, ['/login', '/masuk'], true)
             && $_SERVER['REQUEST_METHOD'] === 'POST'

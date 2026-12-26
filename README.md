@@ -111,6 +111,8 @@ Hosting harus mendukung PHP 8.2+, MySQL, Apache, dan `.htaccess`.
 5. Buat `.env` di server berdasarkan `.env.example`.
 6. Arahkan document root domain ke folder `public/`.
 7. Aktifkan HTTPS.
+8. Pastikan folder `storage/dompdf/` dapat ditulis oleh PHP agar laporan PDF
+   dapat memakai cache font dan folder sementara tanpa bergantung pada `/tmp`.
 
 ## Catatan Keamanan
 

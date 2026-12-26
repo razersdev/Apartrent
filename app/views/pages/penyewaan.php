@@ -31,6 +31,8 @@ ob_start();
     <div class="rental-container">
 
         <form class="rental-form" action="" method="POST">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Session::csrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+
 
             <!-- NOTIFIKASI ERROR -->
             <?php if ($error !== ''): ?>

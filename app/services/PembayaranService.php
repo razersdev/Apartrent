@@ -1,4 +1,5 @@
 
+
 <?php
 
 require_once __DIR__ . '/BaseService.php';
@@ -414,10 +415,13 @@ class PembayaranService extends BaseService
             $status = \Midtrans\Transaction::status($orderId);
 
             // Catat respons asli Midtrans
-            error_log(
-                'MIDTRANS STATUS RESPONSE: ' .
-                json_encode($status, JSON_PRETTY_PRINT)
-            );
+            // Catat metadata minimum saja. Jangan tulis signature_key,
+            // VA number, atau data transaksi lengkap ke log server.
+            error_log(sprintf(
+                'Midtrans status retrieved: order_id=%s status_code=%s',
+                $orderId,
+                (string) ($status->status_code ?? 'unknown')
+            ));
 
             // Validasi Order ID dan status code
             // Status 200 dan 201 diterima untuk respons status transaksi
@@ -510,11 +514,12 @@ class PembayaranService extends BaseService
             // Verifikasi ulang status langsung ke Midtrans
             $statusAkhir = \Midtrans\Transaction::status($orderId);
 
-            // Catat respons setelah pembatalan
-            error_log(
-                'MIDTRANS CANCEL RESPONSE: ' .
-                json_encode($statusAkhir, JSON_PRETTY_PRINT)
-            );
+            // Catat metadata minimum tanpa membocorkan detail transaksi.
+            error_log(sprintf(
+                'Midtrans cancel checked: order_id=%s status_code=%s',
+                $orderId,
+                (string) ($statusAkhir->status_code ?? 'unknown')
+            ));
 
             if (
                 (string) ($statusAkhir->order_id ?? '') !== $orderId ||
@@ -617,10 +622,13 @@ class PembayaranService extends BaseService
             // Ambil status terbaru langsung dari Midtrans
             $status = \Midtrans\Transaction::status($orderId);
 
-            error_log(
-                'MIDTRANS CHECK STATUS RESPONSE: ' .
-                json_encode($status, JSON_PRETTY_PRINT)
-            );
+            // Jangan log respons mentah Midtrans karena dapat berisi
+            // signature_key, nomor VA, dan metadata pembayaran.
+            error_log(sprintf(
+                'Midtrans payment status checked: order_id=%s status_code=%s',
+                $orderId,
+                (string) ($status->status_code ?? 'unknown')
+            ));
 
             // Validasi identitas transaksi dan respons Midtrans
             if (

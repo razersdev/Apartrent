@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -9,8 +8,8 @@
     <title><?= htmlspecialchars($pageTitle ?? 'ApartRent') ?></title>
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/auth.css?v=101">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=6">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/auth.css?v=106">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=15">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
     <script>
         try {
@@ -19,7 +18,7 @@
             }
         } catch (error) {}
     </script>
-    <script src="<?= BASE_URL ?>/js/theme.js?v=2" defer></script>
+    <script src="<?= BASE_URL ?>/js/theme.js?v=3" defer></script>
 </head>
 
 <body>
@@ -45,5 +44,31 @@
         <?= $content ?? '' ?>
     </main>
 
+<script>
+// Ikon mata buatan sendiri agar muncul di semua browser
+(function () {
+    var mata = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+    document.querySelectorAll('.auth-card input[type="password"]').forEach(function (input) {
+        var bungkus = document.createElement('div');
+        var tombol = document.createElement('button');
+        bungkus.className = 'password-wrap';
+        tombol.type = 'button';
+        tombol.className = 'password-eye';
+        input.parentNode.insertBefore(bungkus, input);
+        bungkus.append(input, tombol);
+
+        function gambar() {
+            var terlihat = input.type === 'text';
+            tombol.innerHTML = mata + (terlihat ? '<path d="M4 4l16 16"/>' : '') + '</svg>';
+            tombol.setAttribute('aria-label', terlihat ? 'Sembunyikan password' : 'Tampilkan password');
+        }
+        tombol.addEventListener('click', function () {
+            input.type = input.type === 'password' ? 'text' : 'password';
+            gambar();
+        });
+        gambar();
+    });
+})();
+</script>
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -18,19 +17,20 @@
 
     <!-- CSS UTAMA -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css?v=103">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=107">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=109">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/header.css?v=108">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/landing.css?v=110">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/unit.css?v=102">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/penyewaan.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/tagihan-saya.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pembayaran-saya.css?v=1">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/pengajuan-berhasil.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=6">
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/mobile.css?v=2">
-
     <!-- FOOTER CSS: DIMUAT PALING AKHIR -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/footer.css?v=9">
+
+    <!-- THEME CSS HARUS PALING AKHIR -->
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/theme.css?v=15">
 
     <!-- GSAP + SCROLLTRIGGER -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -41,7 +41,7 @@
 
     <!-- JAVASCRIPT APARTRENT -->
     <script src="<?= BASE_URL ?>/js/app.js?v=4" defer></script>
-    <script src="<?= BASE_URL ?>/js/theme.js?v=2" defer></script>
+    <script src="<?= BASE_URL ?>/js/theme.js?v=3" defer></script>
     <script src="<?= BASE_URL ?>/js/scroll-effects.js?v=1" defer></script>
 
 </head>

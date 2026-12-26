@@ -1,4 +1,5 @@
 
+
 <?php
 
 class PembayaranController
@@ -187,8 +188,6 @@ class PembayaranController
     public function handleCancelMidtransPayment(): void
     {
         // LOG DEBUG
-        error_log('MASUK HANDLE CANCEL MIDTRANS');
-
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->sendJson([
                 'success' => false,

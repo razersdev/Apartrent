@@ -2,4 +2,11 @@
 .env.*
 !.env.example
 vendor/
+node_modules/
 tools/*.png
+database/db_apartemen.sql
+database/*.dump
+database/*.sql.gz
+database/*.zip
+storage/dompdf/*
+!storage/dompdf/.gitkeep

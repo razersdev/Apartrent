@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Blokir akses langsung ke file/folder sensitif bila document root mengarah ke root proyek
+RewriteRule (^|/)\.env - [F,L]
+RewriteRule ^composer\.(json|lock)$ - [F,L]
+RewriteRule ^(app|config|database|storage|vendor|tools)(/|$) - [F,L]
+
+RewriteRule ^$ public_html/ [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public_html/$1 [L]

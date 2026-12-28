@@ -1,0 +1,458 @@
+
+/* ==========================================
+   MANAJEMEN PERAWATAN
+========================================== */
+
+.maintenance-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: #1f2937;
+}
+
+.maintenance-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.maintenance-heading h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.maintenance-heading p,
+.maintenance-section-heading p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* ALERT */
+
+.maintenance-alert {
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.maintenance-alert.success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.maintenance-alert.error {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+/* SUMMARY */
+
+.maintenance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.maintenance-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+/* IKON STATISTIK */
+
+.maintenance-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 10px;
+    font-size: 23px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.maintenance-card-icon.total {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.maintenance-card-icon.new {
+    color: #d97706;
+    background: #fef3c7;
+}
+
+.maintenance-card-icon.process {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+.maintenance-card-icon.done {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.maintenance-card span {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.maintenance-card h3 {
+    margin: 5px 0 0;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* SECTION */
+
+.maintenance-form-section,
+.maintenance-table-section {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.maintenance-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.maintenance-section-heading h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.maintenance-count {
+    padding: 7px 12px;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* FORM */
+
+.maintenance-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.maintenance-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.maintenance-form-group.full {
+    grid-column: 1 / -1;
+}
+
+.maintenance-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.maintenance-form-group input,
+.maintenance-form-group select,
+.maintenance-form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.maintenance-form-group input:focus,
+.maintenance-form-group select:focus,
+.maintenance-form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+}
+
+.maintenance-form-group textarea {
+    resize: vertical;
+}
+
+.maintenance-form-action {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.maintenance-submit-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    background: #2563eb;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.maintenance-submit-button:hover {
+    background: #1d4ed8;
+}
+
+/* TABLE */
+
+.maintenance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.maintenance-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.maintenance-table th {
+    padding: 14px 12px;
+    color: #6b7280;
+    background: #f9fafb;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.maintenance-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.maintenance-report-title {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.maintenance-table td small {
+    display: block;
+    margin-top: 5px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.maintenance-apartment {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.maintenance-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-new {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.status-process {
+    color: #6d28d9;
+    background: #ede9fe;
+}
+
+.status-done {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+/* ACTION */
+
+.maintenance-action {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.maintenance-action form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.maintenance-detail-button,
+.maintenance-update-button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.maintenance-detail-button {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.maintenance-update-button {
+    color: #fff;
+    background: #2563eb;
+}
+
+.maintenance-status-select {
+    padding: 7px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+/* EMPTY */
+
+.maintenance-empty {
+    padding: 45px 15px !important;
+    text-align: center !important;
+    color: #9ca3af;
+}
+
+.maintenance-empty i {
+    font-size: 30px;
+}
+
+.maintenance-empty p {
+    margin: 12px 0 0;
+}
+
+/* MODAL */
+
+.maintenance-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, .55);
+}
+
+.maintenance-modal.active {
+    display: flex;
+}
+
+.maintenance-modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 13px;
+}
+
+.maintenance-modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.maintenance-modal-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.maintenance-modal-heading button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 26px;
+}
+
+.maintenance-modal-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 22px;
+}
+
+.maintenance-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.maintenance-detail-item.full {
+    grid-column: 1 / -1;
+}
+
+.maintenance-detail-item span {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.maintenance-detail-item strong,
+.maintenance-detail-item p {
+    margin: 0;
+    color: #1f2937;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .maintenance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .maintenance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-form {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-form-group.full,
+    .maintenance-form-action {
+        grid-column: auto;
+    }
+
+    .maintenance-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .maintenance-modal-body {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-detail-item.full {
+        grid-column: auto;
+    }
+}

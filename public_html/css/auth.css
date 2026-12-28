@@ -1,0 +1,200 @@
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: transparent;
+}
+
+body > .auth-theme-toggle {
+    position: fixed !important;
+    top: 24px !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 1000;
+}
+
+@media (max-width: 600px) {
+    body > .auth-theme-toggle {
+        top: 16px !important;
+        right: 16px !important;
+    }
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.auth-brand h1 {
+    color: #172554;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.auth-brand p,
+.auth-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.auth-heading {
+    margin-bottom: 25px;
+}
+
+.auth-heading h2 {
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #1e40af;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #172554;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background: #1e40af;
+}
+
+.auth-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* =========================================
+   REGISTER / DAFTAR
+   ========================================= */
+
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-left: 3px solid #dc2626;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    color: #166534;
+    border-left: 3px solid #16a34a;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1e40af;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.auth-switch a {
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.auth-footer p + p {
+    margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+}
+
+/* Warna halaman masuk, daftar, dan lupa password = warna web */
+.auth-card .auth-button { background: #1D3D78 !important; color: #FFFFFF !important; }
+.auth-card .auth-button:hover { filter: brightness(1.12); }
+.auth-card .auth-brand h1, .auth-card .auth-footer .auth-switch a, .auth-card form .auth-switch a { color: #1D3D78 !important; }
+
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body { background: #0F172A !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card .auth-button { background: #60A5FA !important; color: #0F172A !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card :is(.auth-brand h1, .auth-switch a, .alert a) { color: #60A5FA !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card .alert.alert-success { background: #14532D !important; color: #BBF7D0 !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body .auth-card .alert.alert-error { background: #7F1D1D !important; color: #FECACA !important; }
+html[data-theme="dark"]:not(.a):not(.b):not(.c):not(.d):not(.e):not(.f):not(.g):not(.h):not(.i):not(.j) body :is(main, .auth-page, .auth-container) { background: #0F172A !important; }
+
+/* Ikon mata password */
+.password-wrap { position: relative; }
+.password-wrap input { width: 100%; box-sizing: border-box; padding-right: 52px !important; }
+.password-wrap input::-ms-reveal, .password-wrap input::-ms-clear { display: none; } /* cegah ikon ganda di Edge */
+.auth-card .password-wrap .password-eye { position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent !important; color: #64748B !important; cursor: pointer; }
+html[data-theme="dark"] .auth-card .password-wrap .password-eye { color: #CBD5E1 !important; }
+
+/* Ikon mata tidak bergeser dan tanpa kotak saat disorot */
+.auth-card .password-wrap .password-eye,
+.auth-card .password-wrap .password-eye:is(:hover, :focus, :active) {
+    top: 0; bottom: 0; margin: auto 0;
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    filter: none !important;
+}
+.auth-card .password-wrap .password-eye:focus-visible { outline: 2px solid #60A5FA; }
